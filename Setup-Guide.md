@@ -130,15 +130,17 @@ Now we have access to google sheets, we just need the sheet itself.
 
 **Before you start (For non UCD CS Tutoring setup)**:
 
-- The built in extension only parses calendar titles for UCD CS Tutoring. Custom parsing function is required to work outside UCD CS Tutoring. You can disable this extension by going to `YABOB/src/help-queue/help-queue.ts` and find this line:
+- The built in extension only parses calendar titles for UCD CS Tutoring. Custom parsing function is required to work outside UCD CS Tutoring. You can disable this particular extension by going to `YABOB/src/help-queue/help-queue.ts` and find this line:
 
     ```ts
-    const queueExtensions = await Promise.all([
-            CalendarExtension.load(
-                1, // renderIndex
-                queueChannel.queueName
-            )
-    ]);
+    const queueExtensions = disableExtensions
+            ? []
+            : await Promise.all([
+                CalendarExtension.load(
+                    1, // renderIndex
+                    queueChannel.queueName
+                )
+            ]);
     ```
 
     change it to:
