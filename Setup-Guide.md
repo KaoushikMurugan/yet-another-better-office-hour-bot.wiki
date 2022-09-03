@@ -58,7 +58,7 @@ Install [Node.js V18](https://nodejs.org/en/)
     npm install
     ```
 
-4. Now you can run the bot with the fundamental functionalities using this command:
+4. Now you can run the bot with the fundamental functionalities using this command: (**Don't forget the space between the 2 dashes and `noExtensions`**)
 
     ```bash
     npm run prod -- noExtensions=true
