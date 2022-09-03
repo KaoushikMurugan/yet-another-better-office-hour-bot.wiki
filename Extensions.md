@@ -18,7 +18,7 @@ That's Great! YABOB V4 is designed to be customizable and extensible. So we prov
 
 Server and Queue extensions will be able to get data from the base YABOB using the [Observer Pattern](https://refactoring.guru/design-patterns/observer). Interaction level extension can add custom commands/buttons allowing users to interact with your extensions.
 
-By default, the 3 levels **never interact with each other**. But an extension that support multiple levels is possible by maintaining an internal shared state between your extensions.
+The 3 levels **never directly interact with each other** by design. But an extension that support multiple levels is possible. [**See Details**](#accessing-external-data-in-extensions)
 
 Everything in the following interfaces are optional. Make sure your extension inherit from the concrete base classes described below.
 
@@ -111,7 +111,7 @@ interface IQueueExtension {
 
 If you would like your extension to have a custom embed inside a #queue channel, make sure your extension constructor or asynchronous create method accepts a readonly **`renderIndex`**.
 
-This is assigned to each extension during queue creeate. With this index, `QueueDisplayV2` will help make sure that all embeds are correctly rendered. If any embed gets accidentally deleted, `QueueDisplayV2` will try to redender the queue embed and extension embeds using the rendering method your extensions provide.
+This is assigned to each extension during queue create. With this index, `QueueDisplayV2` will help make sure that all embeds are correctly rendered. If any embed gets accidentally deleted, `QueueDisplayV2` will try to re-render the queue embed and extension embeds using the rendering method your extensions provide.
 
 ## Queue Events
 
@@ -199,8 +199,20 @@ The built in ones are:
 
 ## `processCommand`
 
-This is the entry function of  your command handler. See [Discord.js Guide](https://discordjs.guide/interactions/slash-commands.html#replying-to-slash-commands) on how to build a command handler. YABOB will wait for your command handler to finish but will NOT automatically reply to the user. See the calendar-command-extension.ts for an example. There are also utility functions in `src/command-handling/common-validations.ts` for validating command arguments and user roles.
+This is the entry function of  your command handler. See [Discord.js Guide](https://discordjs.guide/interactions/slash-commands.html#replying-to-slash-commands) on how to build a command handler. YABOB will wait for your command handler to finish but will NOT automatically reply to the user. See the `calendar-command-extension.ts` for an example. There are also utility functions in `src/command-handling/common-validations.ts` for validating command arguments and user roles.
 
 ## `processButton`
 
-Simiar to `processCommand` but with a button interaction.
+Similar to `processCommand` but with a button interaction.
+
+# Accessing External Data in Extensions
+
+Extensions at each level are launched with **`Promise.all()`** meaning that extensions that listen to the same event will be started synchronously and YABOB will wait for the last one to finish. To avoid race conditions, we recommend extensions that listen to the same event to NOT WRITE TO the SAME datasource. 
+
+## Extensions with Multiple Levels
+
+You can use a data object, a state manager class to maintain an internal shared state. The calendar extension provides a simple example. 
+- The command level extension is only responsible for processing the commands, then write to `calendar-config.ts`
+- The queue level extension is only responsible for grabbing events based on the calendar id in `calendar-config.ts` and producing the embed.
+These 2 levels are still decoupled from each other. Command level will not directly affect queue-level's behavior, but they share the calendar id as an internal state.
+- None of the other extensions will see or interfere with this state.
