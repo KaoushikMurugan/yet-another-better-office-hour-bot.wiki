@@ -61,13 +61,13 @@ Install [Node.js V18](https://nodejs.org/en/)
 4. Now you can run the bot with the fundamental functionalities using this command:
 
     ```bash
-    npm run prod
+    npm run prod -- noExtensions=true
     ```
 
 5. For development run this (prod suppresses all warnings):
 
     ```bash
-    npm run dev
+    npm run dev -- noExtensions=true
     ```
 
 # Step 3. Setting up extensions (optional)
@@ -176,10 +176,25 @@ Now we have access to google sheets, we just need the sheet itself.
 
 5. Put this json file under `YABOB/src/extensions/firebase-backup`
 
-# Final Check
+## Final Check
 
 Now your folder should have these files:
 <div align ="center">
 <img width="335" alt="Screen Shot 2022-09-03 at 12 11 46 PM" src="https://user-images.githubusercontent.com/60045212/188284888-8cd37f9d-e82f-422a-ab0c-236f8bffba9c.png">
 </div>
+
+# Step 4. Running with Extensions
+
+Remove the `-- noExtension` flag from step 2.
+
+```bash
+npm run prod
+```
+
+Or:
+
+```bash
+npm run dev
+```
+
 
