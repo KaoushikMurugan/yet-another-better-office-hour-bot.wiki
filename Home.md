@@ -1,12 +1,5 @@
-
-
-<div align="center">
-
-<h1 style="font-size: 5em">
-<img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
-$\Huge{\textsf{YABOB  V4.0 | Wiki Homepage}}$
-</h1>
-
+<div align='center'>
+<img width="510" alt="Screen Shot 2022-09-03 at 1 51 09 PM" src="https://user-images.githubusercontent.com/60045212/188287306-eda835b8-32b5-43b1-8819-ca6bfb0b55ce.png">
 </div>
 
 # Quick Links
