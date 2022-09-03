@@ -23,9 +23,9 @@ Install [Node.js V18](https://nodejs.org/en/)
 
 3. Look for `APPLICATION ID` in the *General Information* tab. This is your <span style='color: #ff9186'>**YABOB_APP_ID**</span>.
 
-4. Look for `TOKEN` in the *Bot* tab (it has a reset token button next to it). This is your <span style='color: #ff9186'>**YABOB_BOT_TOKEN**</span>.
+4. Look for `TOKEN` in the **Bot** tab (it has a reset token button next to it). This is your <span style='color: #ff9186'>**YABOB_BOT_TOKEN**</span>.
 
-5. In the *Bot* tab, enable all the **Privileged Gateway Intents**.
+5. In the **Bot** tab, enable all the **Privileged Gateway Intents**.
 
 6. In the OAuth2 $\to$ URL Generator tab, select **`bot`** in scopes, then select **`Administrator`** in bot permissions. Finally copy the generated URL at the bottom and paste it in your browser.
 
@@ -150,7 +150,7 @@ Now we have access to google sheets, we just need the sheet itself.
 
 1. Create a google calendar.
 
-2. Go to that particular calendar's `Settings and Sharing` tab. Tick the `Make available to public` checkbox.
+2. Go to that particular calendar's `Settings and Sharing` tab. Tick the **Make available to public** checkbox.
 
 3. Scrolling down will take you do the **Integrate Calendar** Section. Copy the **Calendar ID**. It should end with `calendar.google.com`. This is your <span style='color: #ff9186'>**YABOB_GOOGLE_CALENDAR_ID**</span>
 
@@ -169,7 +169,7 @@ Now we have access to google sheets, we just need the sheet itself.
 1. Go to [Google Firebase Console](https://firebase.google.com/) and sign in with a google account.
 
 2. Click **CREATE A PROJECT** and follow the guide.
-   1. If you made a google cloud project from setting up one of the above extensions, youc an choose that one.
+   1. If you made a google cloud project from setting up one of the above extensions, you can choose that one.
 
 3. One the left $\to$ All products $\to$ Cloud Firestore, create a new database. Wait for it to finish.
 
