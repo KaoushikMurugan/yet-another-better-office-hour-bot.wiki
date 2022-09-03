@@ -1,0 +1,206 @@
+<div align="center">
+
+<h1 style="font-size: 5em">
+<img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
+$\Huge{\textsf{YABOB  V4.0 | Extensions}}$
+</h1>
+
+</div>
+Written on Sep. 2, 2022
+
+# So you want to build your own extensions...
+
+That's Great! YABOB V4 is designed to be customizable and extensible. So we provided the following 3 levels of extensions interfaces.
+
+1. Server Level
+2. Queue Level
+3. Interaction Level
+
+Server and Queue extensions will be able to get data from the base YABOB using the [Observer Pattern](https://refactoring.guru/design-patterns/observer). Interaction level extension can add custom commands/buttons allowing users to interact with your extensions.
+
+By default, the 3 levels **never interact with each other**. But an extension that support multiple levels is possible by maintaining an internal shared state between your extensions.
+
+Everything in the following interfaces are optional. Make sure your extension inherit from the concrete base classes described below.
+
+# Server Level Extensions
+
+These extensions are loaded when an instance of `AttendingServerV2` is created.
+
+```ts
+interface IServerExtension {
+    onServerInitSuccess: (server: Readonly<AttendingServerV2>) => Promise<void>;
+    onAllQueueInit: (queues: ReadonlyArray<HelpQueueV2>) => Promise<void>;
+    onQueueDelete: (queue: Readonly<HelpQueueV2>) => Promise<void>;
+    onDequeueFirst: (dequeuedStudent: Readonly<Helpee>) => Promise<void>;
+    onHelperStartHelping: (helper: Readonly<Omit<Helper, 'helpEnd'>>) => Promise<void>;
+    onHelperStopHelping: (helper: Readonly<Required<Helper>>) => Promise<void>;
+    onServerPeriodicUpdate: (server: Readonly<AttendingServerV2>, isFirstCall: boolean) => Promise<void>;
+    loadExternalServerData: (serverId: string) => Promise<ServerBackup | undefined>;
+}
+```
+
+<center>
+<b><span style='color: orange'>Your extension need to inherit from the concrete <code >BaseServerExtension</code> class</span></b>
+</center>
+<br>
+
+
+
+## Server Events
+
+### `onServerInitSuccess`
+
+Called when an `AttendingServerV2` is successfully created.
+
+### `onAllQueueInit`
+
+Called when all the queues inside the server are done rendering and ready to go.
+
+### `onQueueDelete`
+
+When a queue gets deleted using the `/queue remove (queue_name)` command
+
+### `onDequeueFirst`
+
+When a student is dequeued by a helper using the `/next` command.
+
+### `onHelperStartHelping`
+
+When a helper uses `/start`
+
+### `onHelperStopHelping`
+
+When a helper uses `/stop`
+
+### `onServerPeriodicUpdate`
+
+Emitted every 30 minutes by default. You can change this to any value you want inside the `AttendingServerV2.create()` static method.
+
+### `loadExternalServerData`
+
+Called on inside `AttendingServerV2.create()`. Currently, the server will load the first backup provided by any extension. You can also alter this behavior by changing how this function is called inside `AttendingServerV2.create()`.
+
+# Queue Level Extensions
+
+These extensions are loaded when an instance of `HelpQueueV2` is created.
+
+```ts
+interface IQueueExtension {
+    onQueueCreate: (queue: Readonly<HelpQueueV2>) => Promise<void>;
+    onQueueOpen: (queue: Readonly<HelpQueueV2>) => Promise<void>;
+    onQueueClose: (queue: Readonly<HelpQueueV2>) => Promise<void>;
+    onEnqueue: (student: Readonly<Helpee>) => Promise<void>;
+    onDequeue: (student: Readonly<Helpee>) => Promise<void>;
+    onStudentRemove: (student: Readonly<Helpee>) => Promise<void>;
+    onRemoveAllStudents: (students: ReadonlyArray<Helpee>) => Promise<void>;
+    onQueueRenderComplete: (
+        queue: Readonly<HelpQueueV2>,
+        display: Readonly<QueueDisplayV2>,
+        isClenupRender?: boolean
+    ) => Promise<void>;
+    onQueuePeriodicUpdate: (queue: Readonly<HelpQueueV2>, isFirstCall: boolean) => Promise<void>;
+}
+```
+
+<center>
+<b><span style='color: orange'>Your extension need to inherit from the concrete <code>BaseQueueExtension</code> class</span></b>
+</center>
+<br>
+
+## Sending your own embeds
+
+If you would like your extension to have a custom embed inside a #queue channel, make sure your extension constructor or asynchronous create method accepts a readonly **`renderIndex`**.
+
+This is assigned to each extension during queue creeate. With this index, `QueueDisplayV2` will help make sure that all embeds are correctly rendered. If any embed gets accidentally deleted, `QueueDisplayV2` will try to redender the queue embed and extension embeds using the rendering method your extensions provide.
+
+## Queue Events
+
+### `onQueueCreate`
+
+Called when a queue is successfully created, meaning all renderings are complete.
+
+### `onQueueOpen`
+
+Called when a queue is successfully opened.
+
+### `onQueueClose`
+
+Called when a queue is successfully closed.
+
+### `onEnqueue`
+
+When a student joins the queue.
+
+### `onDequeue`
+
+When the 1st student is dequeued.
+
+### `onStudentRemove`
+
+When a students is removed from the queue. Happens when a student chooses to leave the queue using `/leave` or the Leave Button.
+
+### `onRemoveAllStudents`
+
+When everyone in the queue is removed. Happens when a helper uses `/clear (queue)`. This will not trigger onStudentRemove().
+
+### `onQueueRenderComplete`
+
+Called when the queue embed is successfully re-rendered. Override this method and use `display.renderNonQueueEmbeds` and pass in `isCleanupRender` if you want to send your own embeds and let the queue maintain integriy of all embeds.
+
+### `onQueuePeriodicUpdate`
+
+Called every 30 minutes. When a queue is created, it will also be called but with `isFirstCall` set to true.
+
+# Interaction Level Extensions
+
+This is a special type of extension. Loaded in the `joinGuild` method in `app.ts`.
+
+```ts
+interface IInteractionExtension {
+    commandMethodMap: ReadonlyMap<
+        string,
+        (interaction: CommandInteraction) => Promise<string | void>
+    >;
+    buttonMethodMap: ReadonlyMap<
+        string,
+        (interaction: ButtonInteraction) => Promise<string | void>
+    >;
+    slashCommandData: CommandData;
+    processCommand: (interaction: CommandInteraction) => Promise<void>;
+    processButton: (interaction: ButtonInteraction) => Promise<void>;
+}
+```
+
+<center>
+<b><span style='color: orange'>Your extension need to inherit from the concrete <code>BaseInteractionExtension</code> class</span></b>
+</center>
+<br>
+
+## Method Maps
+
+Your extension need to maintain a `commandMethodMap` and/or a `buttonMethodMap`, where the keys are the names of your command's `commandName` or the first word of a button's `customId`. When `app.ts` receives an interaction event, it will invoke the first extension that has the interaction name in its `commandMethodMap` or `buttonMethodMap`.
+
+## `slashCommandData`
+
+These are the objects from `SlashCommandBuilder.toJSON()`. On start up, `app.ts` will post your commands along with all the built in commands to your discord servers. Make sure your command names doesn NOT overlap with any of the built in ones, otherwise Discord API will refuse to post any command.
+
+The built in ones are:
+
+- `queue add/remove`
+- `enqueue`
+- `next`
+- `start`
+- `stop`
+- `leave`
+- `clear`
+- `list_helpers`
+- `announce`
+- `cleanup`
+
+## `processCommand`
+
+This is the entry function of  your command handler. See [Discord.js Guide](https://discordjs.guide/interactions/slash-commands.html#replying-to-slash-commands) on how to build a command handler. YABOB will wait for your command handler to finish but will NOT automatically reply to the user. See the calendar-command-extension.ts for an example. There are also utility functions in `src/command-handling/common-validations.ts` for validating command arguments and user roles.
+
+## `processButton`
+
+Simiar to `processCommand` but with a button interaction.
