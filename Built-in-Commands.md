@@ -17,7 +17,7 @@ The following sections will describe each command/button with this format:
 
 Title: Command name and arguments.
 
-- Arguments with a question mark means it's optional
+- Arguments with a question mark are optional
 
 Access Level: Which roles are required to use the command
 
