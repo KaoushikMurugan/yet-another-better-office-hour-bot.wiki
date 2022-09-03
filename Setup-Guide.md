@@ -175,3 +175,11 @@ Now we have access to google sheets, we just need the sheet itself.
 4. One the left, Settings $\to$ Project Settings $\to$ Service Accounts $\to$ Generate New Private Key. Rename it to <span style='color: #ff9186'>**fbs_service_account_key.json**</span>
 
 5. Put this json file under `YABOB/src/extensions/firebase-backup`
+
+# Final Check
+
+Now your folder should have these files:
+<div align ="center">
+<img width="335" alt="Screen Shot 2022-09-03 at 12 11 46 PM" src="https://user-images.githubusercontent.com/60045212/188284888-8cd37f9d-e82f-422a-ab0c-236f8bffba9c.png">
+</div>
+
