@@ -10,7 +10,7 @@ Written on Sep. 2, 2022
 
 # So you want to build your own extensions...
 
-That's Great! YABOB V4 is designed to be customizable and extensible. So we provided the following 3 levels of extensions interfaces.
+That's great! YABOB V4 is designed to be customizable and extensible. So we provided the following 3 levels of extensions interfaces.
 
 1. Server Level
 2. Queue Level
