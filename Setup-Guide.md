@@ -1,3 +1,4 @@
+<div align="center">
 <h1>
 <img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
 $\Huge{\textsf{YABOB  V4.0 | Setup Guide}}$ 
