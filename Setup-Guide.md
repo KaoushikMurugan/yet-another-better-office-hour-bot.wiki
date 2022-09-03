@@ -1,6 +1,4 @@
-<div align="center">
-
-<h1 style="font-size: 5em">
+<h1>
 <img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
 $\Huge{\textsf{YABOB  V4.0 | Setup Guide}}$ 
 </h1>
@@ -15,13 +13,13 @@ Install [Node.js V18](https://nodejs.org/en/)
 
 # Step 1. Discord Developer Account, BOB App ID
 
-1. Make a discord Server.
+1. Make a discord server.
 
 2. Follow [Discord's Official Document](https://discordpy.readthedocs.io/en/latest/discord.html) and create a bot account.
 
     a. For the bot permissions at step 6 in the above documentation, choose <span style='color: orange'>**Administrator**</span>.
 
-3. Look for `APPLICATION ID` in the *General Information* tab. This is your <span style='color: #ff9186'>**YABOB_APP_ID**</span>.
+3. Look for `APPLICATION ID` in the **General Information** tab. This is your <span style='color: #ff9186'>**YABOB_APP_ID**</span>.
 
 4. Look for `TOKEN` in the **Bot** tab (it has a reset token button next to it). This is your <span style='color: #ff9186'>**YABOB_BOT_TOKEN**</span>.
 
