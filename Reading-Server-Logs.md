@@ -2,7 +2,7 @@
 
 <h1 style="font-size: 5em">
 <img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
-$\Huge{\textsf{YABOB  V4.0 | Extensions}}$
+$\Huge{\textsf{YABOB  V4.0 | Server Logs}}$
 </h1>
 
 </div>
