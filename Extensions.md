@@ -19,6 +19,11 @@ The 3 levels **never directly interact with each other** by design. But an exten
 
 Everything in the following interfaces are optional. Make sure your extension inherit from the concrete base classes described below.
 
+## Parameters
+
+Even though all parameters are marked as `ReadOnly`, it's still possible to call the public methods. DO NOT do this as this may alter the internal states of `AttendingServerV2` or `HelpQueueV2`. Getters and data members are safe to access.
+
+
 # Server Level Extensions
 
 These extensions are loaded when an instance of `AttendingServerV2` is created.
@@ -248,10 +253,15 @@ Similar to `processCommand` but with a button interaction.
 
 Extensions at each level are launched with **`Promise.all()`** meaning that extensions that listen to the same event will be started synchronously and YABOB will wait for the last one to finish. To avoid race conditions, we recommend extensions that listen to the same event to NOT WRITE TO the SAME datasource. 
 
-## Extensions with Multiple Levels
+# Extensions with Multiple Levels, Managing Internal State
 
-You can use a data object, a state manager class to maintain an internal shared state. The calendar extension provides a simple example. 
-- The command level extension is only responsible for processing the commands, then write to `calendar-config.ts`
-- The queue level extension is only responsible for grabbing events based on the calendar id in `calendar-config.ts` and producing the embed.
-These 2 levels are still decoupled from each other. Command level will not directly affect queue-level's behavior, but they share the calendar id as an internal state.
+You can use a data object, a state manager class to maintain an **internal shared state**. The calendar extension provides a simple example with the `calendarExtensionStates` object.
+
+- When the queue level extensions are loaded, they will push themselves into the `calendarExtensionStates.listeners` array.
+
+- The command level extension is only responsible for processing the commands, then write to `calendarExtensionConifg` or update the `calendarNameDiscordIdMap`. After the command extension is done updating the state, it will call `onCalendarExtensionStateChange()` for each listener in the `listeners` array.
+- The queue level extension is only responsible for grabbing events based on the calendar id in `calendar-config.ts` then producing the embed based on the calendar title and the contents in `calendarNameDiscordIdMap`.
+
+These 2 levels are still decoupled from each other. Command level will not directly affect queue-level's behavior, but they share the calendar id and `calendarNameDiscordIdMap` as an internal state.
+
 - None of the other extensions will see or interfere with this state.
