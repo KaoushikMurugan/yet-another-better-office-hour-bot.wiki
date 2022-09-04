@@ -1,7 +1,5 @@
 <div align="center">
-<h1>
-<img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
-$\Huge{\textsf{YABOB  V4.0 | Setup Guide}}$ 
+<img width="800" alt="Screen Shot 2022-09-03 at 5 46 50 PM" src="https://user-images.githubusercontent.com/60045212/188292444-a2c0f7d8-92af-4cca-9181-772ced0e77c8.png">
 </h1>
 
 </div>
