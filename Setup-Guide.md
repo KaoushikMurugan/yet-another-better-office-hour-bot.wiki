@@ -27,6 +27,7 @@ Install [Node.js V18](https://nodejs.org/en/)
 6. In the OAuth2 $\to$ URL Generator tab, select **`bot`** in scopes, then select **`Administrator`** in bot permissions. Finally copy the generated URL at the bottom and paste it in your browser.
 
 7. Opening thhe link will prompt you to invite your YABOB instance! Simply choose the server that you want to invite YABOB to.
+- If you are inviting YABOB to a **server with existing roles**, YABOB will prompt you to give it the highest role. Once you have saved the role settings, YABOB will DM you again saying that it got the highest role.
 
 # Step 2. Running YABOB without extensions
 
