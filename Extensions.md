@@ -1,11 +1,8 @@
-<div align="center">
-
-<h1 style="font-size: 5em">
-<img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
-$\Huge{\textsf{YABOB  V4.0 | Extensions}}$
-</h1>
-
+<div align ='center'>
+<img width="800" alt="Screen Shot 2022-09-03 at 5 43 59 PM" src="https://user-images.githubusercontent.com/60045212/188292394-d4023a59-9dfe-4101-8928-60b421191d65.png">
 </div>
+
+
 Written on Sep. 2, 2022
 
 # So you want to build your own extensions...
