@@ -26,12 +26,30 @@ These extensions are loaded when an instance of `AttendingServerV2` is created.
 ```ts
 interface IServerExtension {
     onServerInitSuccess: (server: Readonly<AttendingServerV2>) => Promise<void>;
-    onAllQueueInit: (queues: ReadonlyArray<HelpQueueV2>) => Promise<void>;
-    onQueueDelete: (queue: Readonly<HelpQueueV2>) => Promise<void>;
-    onDequeueFirst: (dequeuedStudent: Readonly<Helpee>) => Promise<void>;
-    onHelperStartHelping: (helper: Readonly<Omit<Helper, 'helpEnd'>>) => Promise<void>;
-    onHelperStopHelping: (helper: Readonly<Required<Helper>>) => Promise<void>;
-    onServerPeriodicUpdate: (server: Readonly<AttendingServerV2>, isFirstCall: boolean) => Promise<void>;
+    onAllQueuesInit: (
+        server: Readonly<AttendingServerV2>,
+        allQueues: ReadonlyArray<HelpQueueV2>
+    ) => Promise<void>;
+    onQueueDelete: (
+        server: Readonly<AttendingServerV2>,
+        deletedQueue: Readonly<HelpQueueV2>
+    ) => Promise<void>;
+    onDequeueFirst: (
+        dserver: Readonly<AttendingServerV2>,
+        equeuedStudent: Readonly<Helpee>
+    ) => Promise<void>;
+    onHelperStartHelping: (
+        server: Readonly<AttendingServerV2>,
+        helper: Readonly<Omit<Helper, 'helpEnd'>>
+    ) => Promise<void>;
+    onHelperStopHelping: (
+        server: Readonly<AttendingServerV2>,
+        helper: Readonly<Required<Helper>>
+    ) => Promise<void>;
+    onServerPeriodicUpdate: (
+        server: Readonly<AttendingServerV2>,
+        isFirstCall: boolean
+    ) => Promise<void>;
     loadExternalServerData: (serverId: string) => Promise<ServerBackup | undefined>;
 }
 ```
@@ -83,19 +101,36 @@ These extensions are loaded when an instance of `HelpQueueV2` is created.
 
 ```ts
 interface IQueueExtension {
-    onQueueCreate: (queue: Readonly<HelpQueueV2>) => Promise<void>;
+    onQueueCreate: (
+        queue: Readonly<HelpQueueV2>,
+        display: Readonly<QueueDisplayV2>
+    ) => Promise<void>;
     onQueueOpen: (queue: Readonly<HelpQueueV2>) => Promise<void>;
     onQueueClose: (queue: Readonly<HelpQueueV2>) => Promise<void>;
-    onEnqueue: (student: Readonly<Helpee>) => Promise<void>;
-    onDequeue: (student: Readonly<Helpee>) => Promise<void>;
-    onStudentRemove: (student: Readonly<Helpee>) => Promise<void>;
-    onRemoveAllStudents: (students: ReadonlyArray<Helpee>) => Promise<void>;
+    onEnqueue: (
+        queue: Readonly<HelpQueueV2>,
+        student: Readonly<Helpee>
+    ) => Promise<void>;
+    onDequeue: (
+        queue: Readonly<HelpQueueV2>,
+        student: Readonly<Helpee>
+    ) => Promise<void>;
+    onStudentRemove: (
+        queue: Readonly<HelpQueueV2>,
+        student: Readonly<Helpee>
+    ) => Promise<void>;
+    onRemoveAllStudents: (
+        queue: Readonly<HelpQueueV2>,
+        students: ReadonlyArray<Helpee>
+    ) => Promise<void>;
     onQueueRenderComplete: (
         queue: Readonly<HelpQueueV2>,
-        display: Readonly<QueueDisplayV2>,
         isClenupRender?: boolean
     ) => Promise<void>;
-    onQueuePeriodicUpdate: (queue: Readonly<HelpQueueV2>, isFirstCall: boolean) => Promise<void>;
+    onQueuePeriodicUpdate: (
+        queue: Readonly<HelpQueueV2>,
+        isFirstCall: boolean
+    ) => Promise<void>;
 }
 ```
 
@@ -106,9 +141,16 @@ interface IQueueExtension {
 
 ## Sending your own embeds
 
-If you would like your extension to have a custom embed inside a #queue channel, make sure your extension constructor or asynchronous create method accepts a readonly **`renderIndex`**.
+If you would like your extension to have a custom embed inside a #queue channel, make sure to:
+1. Accepts a readonly **`renderIndex`** in the extension's constructor or asynchronous create method.
 
-This is assigned to each extension during queue create. With this index, `QueueDisplayV2` will help make sure that all embeds are correctly rendered. If any embed gets accidentally deleted, `QueueDisplayV2` will try to re-render the queue embed and extension embeds using the rendering method your extensions provide.
+    - This is assigned to each extension during queue create. With this index, `QueueDisplayV2` will help make sure that all embeds are correctly rendered. If any embed gets accidentally deleted and a queue render was triggered, `QueueDisplayV2` will try to re-render the queue embed and extension embeds using the rendering method your extensions provide.
+
+2. Override the `onQueueCreate` methods to get the `QueueDisplayV2` object. None of the other events will emit this object to avoid multiple instances being created.
+
+If your extension's render method can be invoked through external commands without triggering any queue updates, `QueueDisplayV2` will throw a `QueueRenderError` to prompt you that the queue is not safe to re-render. You can handle this by:
+- Using a `.catch()` statement to call `renderNonQueueEmbeds` with the `isCleanupRender` parameter set to true.
+- Use the `/cleanup` command to let the queue clean it up.
 
 ## Queue Events
 
