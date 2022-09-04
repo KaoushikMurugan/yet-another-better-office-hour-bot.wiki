@@ -1,12 +1,6 @@
 <div align="center">
-
-<h1 style="font-size: 5em">
-<img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
-$\Huge{\textsf{YABOB  V4.0 | Server Logs}}$
-</h1>
-
+<img width="800" alt="Screen Shot 2022-09-03 at 5 47 39 PM" src="https://user-images.githubusercontent.com/60045212/188292462-4b6df430-66a6-4e93-9a7b-f423b6970349.png">
 </div>
-
 
 # Reading the logs
 By default, the 2 built in command handlers will log in the follwing format.
