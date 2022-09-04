@@ -1,11 +1,6 @@
 
 <div align="center">
-
-<h1 style="font-size: 5em">
-<img src="https://i.postimg.cc/dVkg4XFf/BOB-pfp.png" width = "50px">&nbsp;
-$\Huge{\textsf{YABOB  V4.0 | Built-in Commands}}$
-</h1>
-
+<img width="800" alt="Screen Shot 2022-09-03 at 5 45 45 PM" src="https://user-images.githubusercontent.com/60045212/188292421-e3301ba5-fdf9-4d1c-a8f4-c985ee04e614.png">
 </div>
 
 
