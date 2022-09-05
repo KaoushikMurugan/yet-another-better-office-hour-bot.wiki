@@ -64,7 +64,31 @@ interface IServerExtension {
 </center>
 <br>
 
+## Loading Server Extensions
 
+In the `AttendingServerV2.create()` method, find this line:
+
+```ts
+const serverExtensions = disableExtensions
+    ? []
+    : await Promise.all([
+        AttendanceExtension.load(guild.name),
+        FirebaseLoggingExtension.load(guild.name, guild.id)
+      ]);
+```
+
+Then add the constructor / async create method.
+
+```ts
+const serverExtensions = disableExtensions
+    ? []
+    : await Promise.all([
+        AttendanceExtension.load(guild.name),
+        FirebaseLoggingExtension.load(guild.name, guild.id),
+        MyAsyncExtension.load(/*... some parameters*/),
+        new MySyncExtension(/*... some parameters*/)
+      ]);
+```
 
 ## Server Events
 
@@ -143,6 +167,36 @@ interface IQueueExtension {
 <b><span style='color: orange'>Your extension need to inherit from the concrete <code>BaseQueueExtension</code> class</span></b>
 </center>
 <br>
+
+## Loading Queue Extensions
+
+In the `HelpQueueV2.create()` method, find this line:
+
+```ts
+const queueExtensions = disableExtensions
+    ? []
+    : await Promise.all([
+        CalendarQueueExtension.load(
+                1, // renderIndex
+                queueChannel.queueName
+            )
+      ]);
+```
+
+Then add the constructor / async create method. 
+
+```ts
+const queueExtensions = disableExtensions
+    ? []
+    : await Promise.all([
+        CalendarQueueExtension.load(
+                1, // renderIndex
+                queueChannel.queueName
+            ),
+        MyAsyncQueueExtension.load(/*params*/, 2), // <- 2 is the renderIndex. This will be the 2nd non-queue embed
+        new MySyncQueueExtension(/*params*/, 3) // <- 3 is the renderIndex. This will be the 3rd non-queue embed
+      ]);
+```
 
 ## Sending your own embeds
 
