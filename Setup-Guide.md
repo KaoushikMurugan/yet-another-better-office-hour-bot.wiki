@@ -177,6 +177,12 @@ Now we have access to google sheets, we just need the sheet itself.
 
 5. Put this json file under `YABOB/src/extensions/firebase-backup`
 
+6. Rename some of the fields from snake case to camel case and remove the rest (the firebase library doesn't like camel case for some unknown reason)
+    <div align = 'center'>
+    <img width="138" alt="Screen Shot 2022-09-05 at 3 10 25 PM" src="https://user-images.githubusercontent.com/60045212/188516376-853cd435-29ed-440f-8404-23c1f38f27b4.png">
+    </div>
+
+
 ## Final Check
 
 Now your folder should have these files:
