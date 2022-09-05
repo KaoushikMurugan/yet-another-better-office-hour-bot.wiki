@@ -274,6 +274,45 @@ interface IInteractionExtension {
 </center>
 <br>
 
+## Loading Interaction Extensions
+
+In `app.ts`, find this line:
+
+```ts
+if (!disableExtension) {
+    interactionExtensions.set(guild.id, [new CalendarInteractionExtension(guild)]);
+}
+```
+
+Then add your extension in the array:
+
+
+```ts
+if (!disableExtension) {
+    interactionExtensions.set(
+        guild.id, 
+        [
+            new CalendarInteractionExtension(guild),
+            new MySyncExtension(/*params*/)
+        ]
+    );
+}
+```
+
+```ts
+if (!disableExtension) {
+    await interactionExtensions.set(
+        guild.id, 
+        await Promise.all([
+            new CalendarInteractionExtension(guild),
+            new MyAsyncExtension.load(/*params*/)
+        ])
+    );
+}
+```
+
+
+
 ## Method Maps
 
 Your extension need to maintain a `commandMethodMap` and/or a `buttonMethodMap`, where the keys are the names of your command's `commandName` or the first word of a button's `customId`. When `app.ts` receives an interaction event, it will invoke the first extension that has the interaction name in its `commandMethodMap` or `buttonMethodMap`.
