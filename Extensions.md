@@ -352,7 +352,7 @@ You can use a data object, a state manager class to maintain an **internal share
 
 - When the queue level extensions are loaded, they will push themselves into the `calendarExtensionStates.listeners` array.
 
-- The command level extension is only responsible for processing the commands, then write to `calendarExtensionConifg` or update the `calendarNameDiscordIdMap`. After the command extension is done updating the state, it will call `onCalendarExtensionStateChange()` for each listener in the `listeners` array.
+- The command level extension is only responsible for processing the commands, then write to `calendarExtensionConfig` or update the `calendarNameDiscordIdMap`. After the command extension is done updating the state, it will call `onCalendarExtensionStateChange()` for each listener in the `listeners` array.
 - The queue level extension is only responsible for grabbing events based on the calendar id in `calendar-config.ts` then producing the embed based on the calendar title and the contents in `calendarNameDiscordIdMap`.
 
 These 2 levels are still decoupled from each other. Command level will not directly affect queue-level's behavior, but they share the calendar id and `calendarNameDiscordIdMap` as an internal state.
