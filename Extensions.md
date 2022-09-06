@@ -1,360 +1,236 @@
-<div align ='center'>
-<img width="800" alt="Screen Shot 2022-09-03 at 5 43 59 PM" src="https://user-images.githubusercontent.com/60045212/188292394-d4023a59-9dfe-4101-8928-60b421191d65.png">
-</div>
+<div align="center">
+<img width="800" alt="Screen Shot 2022-09-03 at 5 46 50 PM" src="https://user-images.githubusercontent.com/60045212/188292444-a2c0f7d8-92af-4cca-9181-772ced0e77c8.png">
+</h1>
 
+</div>
 
 Written on Sep. 2, 2022
 
-# So you want to build your own extensions...
+# System Requirements
 
-That's great! YABOB V4 is designed to be customizable and extensible. So we provided the following 3 levels of extensions interfaces.
+Install [Node.js V18](https://nodejs.org/en/)
 
-1. Server Level
-2. Queue Level
-3. Interaction Level
+# Step 1. Discord Developer Account, BOB App ID
 
-Server and Queue extensions will be able to get data from the base YABOB using the [Observer Pattern](https://refactoring.guru/design-patterns/observer). Interaction level extension can add custom commands/buttons allowing users to interact with your extensions.
+1. Make a discord server.
 
-The 3 levels **never directly interact with each other** by design. But an extension that support multiple levels is possible. [**See Details**](#accessing-external-data-in-extensions)
+2. Follow [Discord's Official Document](https://discordpy.readthedocs.io/en/latest/discord.html) and create a bot account.
 
-Everything in the following interfaces are optional. Make sure your extension inherit from the concrete base classes described below.
+    a. For the bot permissions at step 6 in the above documentation, choose <span style='color: orange'>**Administrator**</span>.
 
-## Parameters
+3. Look for `APPLICATION ID` in the **General Information** tab. This is your <span style='color: #ff9186'>**YABOB_APP_ID**</span>.
 
-Even though all parameters are marked as `ReadOnly`, it's still possible to call the public methods. DO NOT do this as this may alter the internal states of `AttendingServerV2` or `HelpQueueV2`. Getters and data members are safe to access.
+4. Look for `TOKEN` in the **Bot** tab (it has a reset token button next to it). This is your <span style='color: #ff9186'>**YABOB_BOT_TOKEN**</span>.
 
+5. In the **Bot** tab, enable all the **Privileged Gateway Intents**.
 
-# Server Level Extensions
+6. In the OAuth2 $\to$ URL Generator tab, select **`bot`** in scopes, then select **`Administrator`** in bot permissions. Finally copy the generated URL at the bottom and paste it in your browser.
 
-These extensions are loaded when an instance of `AttendingServerV2` is created.
+7. Opening the link will prompt you to invite your YABOB instance! Simply choose the server that you want to invite YABOB to.
 
-```ts
-interface IServerExtension {
-    onServerInitSuccess: (server: Readonly<AttendingServerV2>) => Promise<void>;
-    onAllQueuesInit: (
-        server: Readonly<AttendingServerV2>,
-        allQueues: ReadonlyArray<HelpQueueV2>
-    ) => Promise<void>;
-    onQueueDelete: (
-        server: Readonly<AttendingServerV2>,
-        deletedQueue: Readonly<HelpQueueV2>
-    ) => Promise<void>;
-    onDequeueFirst: (
-        dserver: Readonly<AttendingServerV2>,
-        equeuedStudent: Readonly<Helpee>
-    ) => Promise<void>;
-    onHelperStartHelping: (
-        server: Readonly<AttendingServerV2>,
-        helper: Readonly<Omit<Helper, 'helpEnd'>>
-    ) => Promise<void>;
-    onHelperStopHelping: (
-        server: Readonly<AttendingServerV2>,
-        helper: Readonly<Required<Helper>>
-    ) => Promise<void>;
-    onServerPeriodicUpdate: (
-        server: Readonly<AttendingServerV2>,
-        isFirstCall: boolean
-    ) => Promise<void>;
-    loadExternalServerData: (serverId: string) => Promise<ServerBackup | undefined>;
-}
+8. If you are inviting YABOB to a **server with existing roles**, YABOB will prompt you to give it the highest role. Once you have saved the role settings, YABOB will DM you again saying that it got the highest role. **Make sure that YABOB's role name is the same as YABOB's username.**
+
+# Step 2. Running YABOB without extensions
+
+1. Clone the source code
+
+    ``` bash
+    git clone https://github.com/KaoushikMurugan/YABOB && cd YABOB
+    ```
+
+2. Then make a ``.env`` file in the **current directory** with the following format: (All the right hand sides are strings)
+
+    ``` plaintext
+    YABOB_APP_ID = [Insert Discord Application ID here]
+    YABOB_BOT_TOKEN = [Insert Discord BOT Token here]
+    ```
+
+    For example:
+
+     ``` plaintext
+    YABOB_APP_ID = "1234567890"
+    YABOB_BOT_TOKEN = "qwertyuoikhjgSDJAHGiqdhqweKDSHahjsgdzxvcbzxvcmbn"
+    ```
+
+3. Install all the dependencies:
+
+    ``` bash
+    npm install
+    ```
+
+4. Now you can run the bot with the fundamental functionalities using this command: (**Don't forget the space between the 2 dashes and `noExtensions`**)
+
+    ```bash
+    npm run prod -- noExtensions=true
+    ```
+
+5. For development run this (prod suppresses all warnings):
+
+    ```bash
+    npm run dev -- noExtensions=true
+    ```
+
+# Step 3. Setting up extensions (optional)
+
+Right now you have a functioning YABOB! To make YABOB more useful and customizable, we developed the extensions feature in Version 4.
+
+YABOB comes with 3 built in extensions:
+
+1. **Attendance Extension**: Utilizes Google Sheets to track tutor/helper attendance and make sure they are following their schedules.
+
+2. **Firebase Backup Extension**: Utilizes [Google Firebase Database](https://firebase.google.com/) to backup server data. In case the bot crashes, the most recent snapshot will be stored in firebase and ready to be restored on next startup.
+
+3. **Google Calendar Extension (Queue Level & Command Level)**: Utilizes Google Calendar to display upcoming help sessions in the queue.
+
+## Ignoring Credentials
+
+For development, run this command in the `YABOB` directory:
+
+``` bash
+git update-index --skip-worktree ./src/extensions/extension-credentials/*
 ```
 
-<center>
-<b><span style='color: orange'>Your extension need to inherit from the concrete <code >BaseServerExtension</code> class</span></b>
-</center>
-<br>
+This will ignore all changes in the credentials directory.
 
-## Loading Server Extensions
+If the file structure changes in the future and requires new commits, run this:
 
-In the `AttendingServerV2.create()` method, find this line:
-
-```ts
-const serverExtensions = disableExtensions
-    ? []
-    : await Promise.all([
-        AttendanceExtension.load(guild.name),
-        FirebaseLoggingExtension.load(guild.name, guild.id)
-      ]);
+``` bash
+git update-index --no-skip-worktree ./src/extensions/extension-credentials/*
 ```
 
-Then add the constructor / async create method.
+and Git will track these files again. Then ignore the changes after updates.
 
-```ts
-const serverExtensions = disableExtensions
-    ? []
-    : await Promise.all([
-        AttendanceExtension.load(guild.name),
-        FirebaseLoggingExtension.load(guild.name, guild.id),
-        MyAsyncExtension.load(/*... some parameters*/),
-        new MySyncExtension(/*... some parameters*/)
-      ]);
+## Attendance Extension Requirements
+
+### Service Account Key
+
+1. Go to [Google Cloud](console.cloud.google.com) and add your google account of choice.
+
+2. Click Select a Project on the top left and create a new project.
+
+3. Then go to API & Services $\to$ *Credentials* tab $\to$ Create Credentials $\to$ Service Account.
+
+4. Follow the guide to create a service account. Enable Owner Permission.
+
+5. Once you are back at the *Credentials* tab, click on the account you just created $\to$ KEYS $\to$ Add Key: Create New Key $\to$ Choose JSON $\to$ It will prompt you to download your key.
+
+    <img width="800" alt="Screen Shot 2022-09-01 at 12 10 18 AM" src="https://user-images.githubusercontent.com/60045212/188524386-11b98544-2af1-4d7a-9001-8a34b13363d5.png">
+
+6. Copy the corresponding values of this JSON file into `YABOB/src/extensions/extension-credentials/gcs_service_account_key.json`.
+
+   - `client_email` into `client_email`
+   - `private_key` into `private_key`
+
+### Google Sheets API
+
+1. Still in the Google Cloud Console, go to APIs and Services $\to$ Enabled APIs & Services.
+
+    <img width="800" alt="Screen Shot 2022-09-01 at 12 17 55 AM" src="https://user-images.githubusercontent.com/60045212/188524292-21dda450-af18-4ed7-9e61-14cd309b8dad.png">
+
+2. Click on ENABLE APIS AND SERVICES.
+
+3. Search for Google Sheets, Click on that then click ENABLE.
+
+Now we have access to google sheets, we just need the sheet itself.
+
+### Google Sheets ID
+
+1. Create an empty Google Sheet and share the sheet to YABOB's service account email.
+
+    - You can find the email in this field inside `gcs_service_account_key.json`.
+
+        <img width="135" alt="Screen Shot 2022-09-05 at 8 36 12 PM" src="https://user-images.githubusercontent.com/60045212/188541795-71c8e009-2abe-43d7-b2b5-392dba8276f9.png">
+
+2. The google sheets URL looks like this:
+
+   ```plaintext
+   https://docs.google.com/spreadsheets/d/<very long string here>/edit
+   ```
+
+   That very long string is your  <span style='color: #ff9186'>**YABOB_GOOGLE_SHEET_ID**</span>.
+
+3. Go to `YABOB/src/extensions/extension-credentials/attendance-config.json`
+
+4. Fill in `YABOB_GOOGLE_SHEET_ID` with the string you just found.
+
+## Calendar Extension Requirements
+
+### Google Calendar API
+
+**Before you start (For non UCD CS Tutoring setup)**:
+
+- The built in extension only parses calendar titles for UCD CS Tutoring. Custom parsing function is required to work outside UCD CS Tutoring. You can disable this particular extension by going to `YABOB/src/help-queue/help-queue.ts` and find this line:
+
+    ```ts
+    const queueExtensions = disableExtensions
+            ? []
+            : await Promise.all([
+                CalendarExtension.load(
+                    1, // renderIndex
+                    queueChannel.queueName
+                )
+            ]);
+    ```
+
+    change it to:
+
+    ```ts
+    const queueExtensions = [];
+    ```
+
+1. Create a google calendar.
+
+2. Go to that particular calendar's `Settings and Sharing` tab. Tick the **Make available to public** checkbox.
+
+3. Scrolling down will take you do the **Integrate Calendar** Section. Copy the **Calendar ID**. It should end with `calendar.google.com`. This is your <span style='color: #ff9186'>**YABOB_GOOGLE_CALENDAR_ID**</span>
+
+4. Go to [Google Cloud](console.cloud.google.com), then go to APIs and Services $\to$ Enabled APIs & Services
+
+5. Enable the Calendar API
+
+6. Still in APIs and Services, go to ***Credentials*** $\to$ CREATE CREDENTIALS: **API KEY**
+
+7. Now you will be prompted with a long string. You can limit the scopes of this key by following the guide on screen. This is your <span style='color: #ff9186'>**YABOB_GOOGLE_API_KEY**</span>
+
+8. Go to `YABOB/src/extensions/extension-credentials/calendar-config.json`, fill in `YABOB_GOOGLE_CALENDAR_ID` and `YABOB_GOOGLE_API_KEY`.
+
+## Firebase Extension Requirements
+
+1. Go to [Google Firebase Console](https://firebase.google.com/) and sign in with a google account.
+
+2. Click **CREATE A PROJECT** and follow the guide.
+   1. If you made a google cloud project from setting up one of the above extensions, you can choose that one.
+
+3. One the left $\to$ All products $\to$ Cloud Firestore, create a new database. Wait for it to finish.
+
+4. One the left, Settings $\to$ Project Settings $\to$ Service Accounts $\to$ Generate New Private Key. This will prompt you to download a JSON file.
+
+5. Go to `YABOB/src/extensions/extension-credentials/fbs_service_account_key.json`
+
+6. From the file you just downloaded:
+
+    - Put the value of `project_id` into `projectId`
+    - Put the value of `private_key` into `privateKey`
+    - Put the value of `client_email` into `clientEmail`
+
+    <div align = 'center'>
+    <img width="138" alt="Screen Shot 2022-09-05 at 3 10 25 PM" src="https://user-images.githubusercontent.com/60045212/188516376-853cd435-29ed-440f-8404-23c1f38f27b4.png">
+    </div>
+
+# Final Check
+
+Everything field in each of the JSON file in the `extension-credentials` folder should now have a value.
+
+# Step 4. Running with Extensions
+
+Remove the `-- noExtension` flag from step 2.
+
+```bash
+npm run prod
 ```
 
-## Server Events
+Or:
 
-### `onServerInitSuccess`
-
-Called when an `AttendingServerV2` is successfully created.
-
-### `onAllQueueInit`
-
-Called when all the queues inside the server are done rendering and ready to go.
-
-### `onQueueDelete`
-
-When a queue gets deleted using the `/queue remove (queue_name)` command
-
-### `onDequeueFirst`
-
-When a student is dequeued by a helper using the `/next` command.
-
-### `onHelperStartHelping`
-
-When a helper uses `/start`
-
-### `onHelperStopHelping`
-
-When a helper uses `/stop`
-
-### `onServerPeriodicUpdate`
-
-Emitted every 30 minutes by default. You can change this to any value you want inside the `AttendingServerV2.create()` static method.
-
-### `loadExternalServerData`
-
-Called on inside `AttendingServerV2.create()`. Currently, the server will load the first backup provided by any extension. You can also alter this behavior by changing how this function is called inside `AttendingServerV2.create()`.
-
-# Queue Level Extensions
-
-These extensions are loaded when an instance of `HelpQueueV2` is created.
-
-```ts
-interface IQueueExtension {
-    onQueueCreate: (
-        queue: Readonly<HelpQueueV2>,
-        display: Readonly<QueueDisplayV2>
-    ) => Promise<void>;
-    onQueueOpen: (queue: Readonly<HelpQueueV2>) => Promise<void>;
-    onQueueClose: (queue: Readonly<HelpQueueV2>) => Promise<void>;
-    onEnqueue: (
-        queue: Readonly<HelpQueueV2>,
-        student: Readonly<Helpee>
-    ) => Promise<void>;
-    onDequeue: (
-        queue: Readonly<HelpQueueV2>,
-        student: Readonly<Helpee>
-    ) => Promise<void>;
-    onStudentRemove: (
-        queue: Readonly<HelpQueueV2>,
-        student: Readonly<Helpee>
-    ) => Promise<void>;
-    onRemoveAllStudents: (
-        queue: Readonly<HelpQueueV2>,
-        students: ReadonlyArray<Helpee>
-    ) => Promise<void>;
-    onQueueRenderComplete: (
-        queue: Readonly<HelpQueueV2>,
-        isClenupRender?: boolean
-    ) => Promise<void>;
-    onQueuePeriodicUpdate: (
-        queue: Readonly<HelpQueueV2>,
-        isFirstCall: boolean
-    ) => Promise<void>;
-}
+```bash
+npm run dev
 ```
-
-<center>
-<b><span style='color: orange'>Your extension need to inherit from the concrete <code>BaseQueueExtension</code> class</span></b>
-</center>
-<br>
-
-## Loading Queue Extensions
-
-In the `HelpQueueV2.create()` method, find this line:
-
-```ts
-const queueExtensions = disableExtensions
-    ? []
-    : await Promise.all([
-        CalendarQueueExtension.load(
-                1, // renderIndex
-                queueChannel.queueName
-            )
-      ]);
-```
-
-Then add the constructor / async create method. 
-
-```ts
-const queueExtensions = disableExtensions
-    ? []
-    : await Promise.all([
-        CalendarQueueExtension.load(
-                1, // renderIndex
-                queueChannel.queueName
-            ),
-        MyAsyncQueueExtension.load(/*params*/, 2), // <- 2 is the renderIndex. This will be the 2nd non-queue embed
-        new MySyncQueueExtension(/*params*/, 3) // <- 3 is the renderIndex. This will be the 3rd non-queue embed
-      ]);
-```
-
-## Sending your own embeds
-
-If you would like your extension to have a custom embed inside a #queue channel, make sure to:
-1. Accepts a readonly **`renderIndex`** in the extension's constructor or asynchronous create method.
-
-    - This is assigned to each extension during queue create. With this index, `QueueDisplayV2` will help make sure that all embeds are correctly rendered. If any embed gets accidentally deleted and a queue render was triggered, `QueueDisplayV2` will try to re-render the queue embed and extension embeds using the rendering method your extensions provide.
-
-2. Override the `onQueueCreate` methods to get the `QueueDisplayV2` object. None of the other events will emit this object to avoid multiple instances being created.
-
-If your extension's render method can be invoked through external commands without triggering any queue updates, `QueueDisplayV2` will throw a `QueueRenderError` to prompt you that the queue is not safe to re-render. You can handle this by:
-- Using a `.catch()` statement to call `renderNonQueueEmbeds` with the `isCleanupRender` parameter set to true.
-- Use the `/cleanup` command to let the queue clean it up.
-
-## Queue Events
-
-### `onQueueCreate`
-
-Called when a queue is successfully created, meaning all renderings are complete.
-
-### `onQueueOpen`
-
-Called when a queue is successfully opened.
-
-### `onQueueClose`
-
-Called when a queue is successfully closed.
-
-### `onEnqueue`
-
-When a student joins the queue.
-
-### `onDequeue`
-
-When the 1st student is dequeued.
-
-### `onStudentRemove`
-
-When a students is removed from the queue. Happens when a student chooses to leave the queue using `/leave` or the Leave Button.
-
-### `onRemoveAllStudents`
-
-When everyone in the queue is removed. Happens when a helper uses `/clear (queue)`. This will not trigger onStudentRemove().
-
-### `onQueueRenderComplete`
-
-Called when the queue embed is successfully re-rendered. Override this method and use `display.renderNonQueueEmbeds` and pass in `isCleanupRender` if you want to send your own embeds and let the queue maintain integriy of all embeds.
-
-### `onQueuePeriodicUpdate`
-
-Called every 30 minutes. When a queue is created, it will also be called but with `isFirstCall` set to true.
-
-# Interaction Level Extensions
-
-This is a special type of extension. Loaded in the `joinGuild` method in `app.ts`.
-
-```ts
-interface IInteractionExtension {
-    commandMethodMap: ReadonlyMap<
-        string,
-        (interaction: CommandInteraction) => Promise<string | void>
-    >;
-    buttonMethodMap: ReadonlyMap<
-        string,
-        (interaction: ButtonInteraction) => Promise<string | void>
-    >;
-    slashCommandData: CommandData;
-    processCommand: (interaction: CommandInteraction) => Promise<void>;
-    processButton: (interaction: ButtonInteraction) => Promise<void>;
-}
-```
-
-<center>
-<b><span style='color: orange'>Your extension need to inherit from the concrete <code>BaseInteractionExtension</code> class</span></b>
-</center>
-<br>
-
-## Loading Interaction Extensions
-
-In `app.ts`, find this line:
-
-```ts
-if (!disableExtension) {
-    interactionExtensions.set(guild.id, [new CalendarInteractionExtension(guild)]);
-}
-```
-
-Then add your extension in the array:
-
-
-```ts
-if (!disableExtension) {
-    interactionExtensions.set(
-        guild.id, 
-        [
-            new CalendarInteractionExtension(guild),
-            new MySyncExtension(/*params*/)
-        ]
-    );
-}
-```
-
-```ts
-if (!disableExtension) {
-    await interactionExtensions.set(
-        guild.id, 
-        await Promise.all([
-            new CalendarInteractionExtension(guild),
-            new MyAsyncExtension.load(/*params*/)
-        ])
-    );
-}
-```
-
-
-
-## Method Maps
-
-Your extension need to maintain a `commandMethodMap` and/or a `buttonMethodMap`, where the keys are the names of your command's `commandName` or the first word of a button's `customId`. When `app.ts` receives an interaction event, it will invoke the first extension that has the interaction name in its `commandMethodMap` or `buttonMethodMap`.
-
-## `slashCommandData`
-
-These are the objects from `SlashCommandBuilder.toJSON()`. On start up, `app.ts` will post your commands along with all the built in commands to your discord servers. Make sure your command names doesn NOT overlap with any of the built in ones, otherwise Discord API will refuse to post any command.
-
-The built in ones are:
-
-- `queue add/remove`
-- `enqueue`
-- `next`
-- `start`
-- `stop`
-- `leave`
-- `clear`
-- `list_helpers`
-- `announce`
-- `cleanup`
-
-## `processCommand`
-
-This is the entry function of  your command handler. See [Discord.js Guide](https://discordjs.guide/interactions/slash-commands.html#replying-to-slash-commands) on how to build a command handler. YABOB will wait for your command handler to finish but will NOT automatically reply to the user. See the `calendar-command-extension.ts` for an example. There are also utility functions in `src/command-handling/common-validations.ts` for validating command arguments and user roles.
-
-## `processButton`
-
-Similar to `processCommand` but with a button interaction.
-
-# Accessing External Data in Extensions
-
-Extensions at each level are launched with **`Promise.all()`** meaning that extensions that listen to the same event will be started synchronously and YABOB will wait for the last one to finish. To avoid race conditions, we recommend extensions that listen to the same event to NOT WRITE TO the SAME datasource. 
-
-# Extensions with Multiple Levels, Managing Internal State
-
-You can use a data object, a state manager class to maintain an **internal shared state**. The calendar extension provides a simple example with the `calendarExtensionStates` object.
-
-- When the queue level extensions are loaded, they will push themselves into the `calendarExtensionStates.listeners` array.
-
-- The command level extension is only responsible for processing the commands, then write to `calendarExtensionConfig` or update the `calendarNameDiscordIdMap`. After the command extension is done updating the state, it will call `onCalendarExtensionStateChange()` for each listener in the `listeners` array.
-- The queue level extension is only responsible for grabbing events based on the calendar id in `calendar-config.ts` then producing the embed based on the calendar title and the contents in `calendarNameDiscordIdMap`.
-
-These 2 levels are still decoupled from each other. Command level will not directly affect queue-level's behavior, but they share the calendar id and `calendarNameDiscordIdMap` as an internal state.
-
-- None of the other extensions will see or interfere with this state.
