@@ -115,7 +115,12 @@ Now we have access to google sheets, we just need the sheet itself.
 
 ### Google Sheets ID
 
-1. Create an empty Google Sheet and set the share permission to **Anyone can edit**.
+1. Create an empty Google Sheet and share the sheet to YABOB's service account email.
+
+    - You can find the email in this field inside `gcs_service_account_key.json`.
+    
+        <img width="135" alt="Screen Shot 2022-09-05 at 8 36 12 PM" src="https://user-images.githubusercontent.com/60045212/188541795-71c8e009-2abe-43d7-b2b5-392dba8276f9.png">
+
 
 2. The google sheets URL looks like this:
 
