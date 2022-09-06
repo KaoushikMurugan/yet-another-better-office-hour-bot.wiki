@@ -90,16 +90,20 @@ YABOB comes with 3 built in extensions:
 2. Click Select a Project on the top left and create a new project.
 
 3. Then go to API & Services $\to$ *Credentials* tab $\to$ Create Credentials $\to$ Service Account.
-
+   
 4. Follow the guide to create a service account. Enable Owner Permission.
 
-5. Once you are back at the *Credentials* tab, click on the account you just created $\to$ KEYS $\to$ Add Key: Create New Key $\to$ Choose JSON $\to$ It will prompt you to download your key.
+5. Once you are back at the *Credentials* tab, click on the account you just created $\to$ KEYS $\to$ Add Key: Create New Key $\to$ Choose JSON $\to$ It will prompt
+    <img width="800" alt="Screen Shot 2022-09-01 at 12 10 18 AM" src="https://user-images.githubusercontent.com/60045212/188524386-11b98544-2af1-4d7a-9001-8a34b13363d5.png">
+ you to download your key.
 
 6. Rename the file to <span style='color: #ff9186'>**gcs_service_account_key.json**</span> and move it to `YABOB/src/extensions/`.
 
 ### Google Sheets API
 
 1. Still in the Google Cloud Console, go to APIs and Services $\to$ Enabled APIs & Services.
+
+    <img width="800" alt="Screen Shot 2022-09-01 at 12 17 55 AM" src="https://user-images.githubusercontent.com/60045212/188524292-21dda450-af18-4ed7-9e61-14cd309b8dad.png">
 
 2. Click on ENABLE APIS AND SERVICES.
 
