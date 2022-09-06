@@ -82,6 +82,24 @@ YABOB comes with 3 built in extensions:
 
 3. **Google Calendar Extension (Queue Level & Command Level)**: Utilizes Google Calendar to display upcoming help sessions in the queue.
 
+## Ignoring Credentials
+
+For development, run this command in the `YABOB` directory:
+
+``` bash
+git update-index --skip-worktree ./src/extensions/extension-credentials/*
+```
+
+This will ignore all changes in the credentials directory.
+
+If the file structure changes in the future and requires new commits, run this:
+
+``` bash
+git update-index --no-skip-worktree ./src/extensions/extension-credentials/*
+```
+
+and Git will track these files again. Then ignore the changes after updates.
+
 ## Attendance Extension Requirements
 
 ### Service Account Key
@@ -91,15 +109,17 @@ YABOB comes with 3 built in extensions:
 2. Click Select a Project on the top left and create a new project.
 
 3. Then go to API & Services $\to$ *Credentials* tab $\to$ Create Credentials $\to$ Service Account.
-   
+
 4. Follow the guide to create a service account. Enable Owner Permission.
 
 5. Once you are back at the *Credentials* tab, click on the account you just created $\to$ KEYS $\to$ Add Key: Create New Key $\to$ Choose JSON $\to$ It will prompt you to download your key.
-    
+
     <img width="800" alt="Screen Shot 2022-09-01 at 12 10 18 AM" src="https://user-images.githubusercontent.com/60045212/188524386-11b98544-2af1-4d7a-9001-8a34b13363d5.png">
 
+6. Copy the corresponding values of this JSON file into `YABOB/src/extensions/extension-credentials/gcs_service_account_key.json`.
 
-6. Rename the file to <span style='color: #ff9186'>**gcs_service_account_key.json**</span> and move it to `YABOB/src/extensions/`.
+   - `client_email` into `client_email`
+   - `private_key` into `private_key`
 
 ### Google Sheets API
 
@@ -118,9 +138,8 @@ Now we have access to google sheets, we just need the sheet itself.
 1. Create an empty Google Sheet and share the sheet to YABOB's service account email.
 
     - You can find the email in this field inside `gcs_service_account_key.json`.
-    
-        <img width="135" alt="Screen Shot 2022-09-05 at 8 36 12 PM" src="https://user-images.githubusercontent.com/60045212/188541795-71c8e009-2abe-43d7-b2b5-392dba8276f9.png">
 
+        <img width="135" alt="Screen Shot 2022-09-05 at 8 36 12 PM" src="https://user-images.githubusercontent.com/60045212/188541795-71c8e009-2abe-43d7-b2b5-392dba8276f9.png">
 
 2. The google sheets URL looks like this:
 
@@ -130,9 +149,9 @@ Now we have access to google sheets, we just need the sheet itself.
 
    That very long string is your  <span style='color: #ff9186'>**YABOB_GOOGLE_SHEET_ID**</span>.
 
-3. Go to `YABOB/src/extensions/attendance/attendance-config.ts`
+3. Go to `YABOB/src/extensions/extension-credentials/attendance-config.json`
 
-4. Fill in **YABOB_GOOGLE_SHEET_ID** with the string you just found.
+4. Fill in `YABOB_GOOGLE_SHEET_ID` with the string you just found.
 
 ## Calendar Extension Requirements
 
@@ -173,7 +192,7 @@ Now we have access to google sheets, we just need the sheet itself.
 
 7. Now you will be prompted with a long string. You can limit the scopes of this key by following the guide on screen. This is your <span style='color: #ff9186'>**YABOB_GOOGLE_API_KEY**</span>
 
-8. Go to `YABOB/src/extensions/session-calendar/calendar-config.ts`, fill in `YABOB_GOOGLE_CALENDAR_ID` and `YABOB_GOOGLE_API_KEY`.
+8. Go to `YABOB/src/extensions/extension-credentials/calendar-config.json`, fill in `YABOB_GOOGLE_CALENDAR_ID` and `YABOB_GOOGLE_API_KEY`.
 
 ## Firebase Extension Requirements
 
@@ -184,22 +203,23 @@ Now we have access to google sheets, we just need the sheet itself.
 
 3. One the left $\to$ All products $\to$ Cloud Firestore, create a new database. Wait for it to finish.
 
-4. One the left, Settings $\to$ Project Settings $\to$ Service Accounts $\to$ Generate New Private Key. Rename it to <span style='color: #ff9186'>**fbs_service_account_key.json**</span>
+4. One the left, Settings $\to$ Project Settings $\to$ Service Accounts $\to$ Generate New Private Key. This will prompt you to download a JSON file.
 
-5. Put this json file under `YABOB/src/extensions/firebase-backup`
+5. Go to `YABOB/src/extensions/extension-credentials/fbs_service_account_key.json`
 
-6. Rename some of the fields from snake case to camel case and remove the rest (the firebase library doesn't like camel case for some unknown reason)
+6. From the file you just downloaded:
+
+    - Put the value of `project_id` into `projectId`
+    - Put the value of `private_key` into `privateKey`
+    - Put the value of `client_email` into `clientEmail`
+
     <div align = 'center'>
     <img width="138" alt="Screen Shot 2022-09-05 at 3 10 25 PM" src="https://user-images.githubusercontent.com/60045212/188516376-853cd435-29ed-440f-8404-23c1f38f27b4.png">
     </div>
 
+# Final Check
 
-## Final Check
-
-Now your folder should have these files:
-<div align ="center">
-<img width="335" alt="Screen Shot 2022-09-03 at 12 11 46 PM" src="https://user-images.githubusercontent.com/60045212/188284888-8cd37f9d-e82f-422a-ab0c-236f8bffba9c.png">
-</div>
+Everything field in each of the JSON file in the `extension-credentials` folder should now have a value.
 
 # Step 4. Running with Extensions
 
@@ -214,5 +234,3 @@ Or:
 ```bash
 npm run dev
 ```
-
-
