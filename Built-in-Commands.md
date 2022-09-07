@@ -26,14 +26,13 @@ Adds the user to the back of the queue. If the `queue_name` argument is not spec
 
 ### Access Level
 
-Anyone with a verified email.
+Anyone.
 
 ### Throws
 
 `CommandParseError`
 
 - If the specified `queue_name` argument is not a valid queue channel.
-- If the user does not have a verified email.
 
 ### Example Usage
 
@@ -48,7 +47,7 @@ Removes the user from a queue. If the `queue_name` argument is not specified, th
 
 ### Access Level
 
-Anyone with a verified email.
+Anyone.
 
 ### Throws
 
@@ -69,7 +68,7 @@ Lists all the helpers that are currently helping
 
 ### Access Level
 
-Anyone with a verified email.
+Anyone.
 
 ### Throws
 
@@ -257,15 +256,13 @@ Placed below the queue embed. Enqueues the user on button click.
 
 ### Access Level
 
-Anyone with a verified email.
+Anyone.
 
 ### Throws
 
 `CommandParseError`
 
 - If the `#queue` channel does not have a parent category.
-
-- If the user does not have a verified email.
 
 ## `[Leave]`
 
@@ -273,14 +270,13 @@ Placed below the queue embed. Removes the user from the queue on button click.
 
 ### Access Level
 
-Anyone with a verified email.
+Anyone.
 
 ### Throws
 
 `CommandParseError`
 
 - If the `#queue` channel does not have a parent category.
-- If the user does not have a verified email.
 
 ## `[Notify When Open]`
 
@@ -288,14 +284,13 @@ Adds the user to the notification group for that queue on button click. The user
 
 ### Access Level
 
-Anyone with a verified email.
+Anyone.
 
 ### Throws
 
 `CommandParseError`
 
 - If the `#queue` channel does not have a parent category.
-- If the user does not have a verified email.
 
 `QueueError`
 
@@ -307,14 +302,13 @@ Adds the user to the notification group for that queue on button click. The user
 
 ### Access Level
 
-Anyone with a verified email.
+Anyone.
 
 ### Throws
 
 `CommandParseError`
 
 - If the `#queue` channel does not have a parent category.
-- If the user does not have a verified email.
 
 `QueueError`
 
