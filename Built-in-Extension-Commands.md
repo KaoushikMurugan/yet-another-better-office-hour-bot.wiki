@@ -9,7 +9,7 @@ Changes the calendar that the queue level extension reads from.
 
 ### Access Level
 
-Bot Admin
+Bot Admin.
 
 ### Throws
 
@@ -29,11 +29,11 @@ Fetches from the calendar and displays upcoming office hour sessions.
 
 ### Access Level
 
-Anyone
+Anyone.
 
 ### Throws 
 
-Nothing
+Nothing.
 
 ### Example Usage
 
@@ -47,11 +47,11 @@ Generates a calendar summary string that is guaranteed to be parsable by the ext
 
 ### Access Level
 
-Bot Admin and Staff
+Bot Admin and Staff.
 
 ### Throws
 
-Nothing
+Nothing.
 
 ### Example Usage
 
@@ -60,5 +60,20 @@ Nothing
 ```
 
 will return `John - class1, class2`
+
+# Calendar Extension Buttons
+
+## [Refresh Upcoming Hours]
+
+Allows the user to manually refresh the calendar embed for 1 queue.
+
+### Access Level
+
+Anyone.
+
+### Throws
+
+Nothing.
+
 
 
