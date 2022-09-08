@@ -194,6 +194,8 @@ Now we have access to google sheets, we just need the sheet itself.
 
 8. Go to `YABOB/src/extensions/extension-credentials/calendar-config.json`, fill in `YABOB_GOOGLE_CALENDAR_ID` and `YABOB_GOOGLE_API_KEY`.
 
+9. Continue to setup the firebase extension (credentials required for calendar backup) 
+
 ## Firebase Extension Requirements
 
 1. Go to [Google Firebase Console](https://firebase.google.com/) and sign in with a google account.
