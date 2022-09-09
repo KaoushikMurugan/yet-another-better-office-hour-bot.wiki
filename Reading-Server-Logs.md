@@ -3,7 +3,7 @@
 </div>
 
 # Reading the logs
-By default, the 2 built in command handlers will log in the follwing format.
+By default, the 2 built in command handlers will log to the console with the following format.
 
 ## Commands
 
