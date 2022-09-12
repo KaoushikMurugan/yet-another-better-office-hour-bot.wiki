@@ -179,10 +179,9 @@ interface IQueueExtension {
 }
 ```
 
-<center>
+<div align='center'>
 <b><span style='color: orange'>Your extension need to inherit from the concrete <code>BaseQueueExtension</code> class</span></b>
-</center>
-<br>
+</div>
 
 ## Loading Queue Extensions
 
@@ -285,10 +284,9 @@ interface IInteractionExtension {
 }
 ```
 
-<center>
+<div align='center'>
 <b><span style='color: orange'>Your extension need to inherit from the concrete <code>BaseInteractionExtension</code> class</span></b>
-</center>
-<br>
+</div>
 
 ## Loading Interaction Extensions
 
@@ -326,8 +324,6 @@ if (!disableExtension) {
     );
 }
 ```
-
-
 
 ## Method Maps
 
