@@ -3,7 +3,7 @@
 </div>
 
 
-Written on Sep. 2, 2022
+Updated on Sep. 12, 2022
 
 # So you want to build your own extensions...
 
@@ -40,8 +40,8 @@ interface IServerExtension {
         deletedQueue: Readonly<HelpQueueV2>
     ) => Promise<void>;
     onDequeueFirst: (
-        dserver: Readonly<AttendingServerV2>,
-        equeuedStudent: Readonly<Helpee>
+        server: Readonly<AttendingServerV2>,
+        dequeuedStudent: Readonly<Helpee>
     ) => Promise<void>;
     onHelperStartHelping: (
         server: Readonly<AttendingServerV2>,
@@ -55,14 +55,22 @@ interface IServerExtension {
         server: Readonly<AttendingServerV2>,
         isFirstCall: boolean
     ) => Promise<void>;
+    onStudentJoinVC: (
+        server: Readonly<AttendingServerV2>,
+        studentMember: GuildMember,
+        voiceChannel: VoiceChannel
+    ) => Promise<void>;
+    onStudentLeaveVC: (
+        server: Readonly<AttendingServerV2>,
+        studentMember: GuildMember,
+    ) => Promise<void>;
     loadExternalServerData: (serverId: string) => Promise<ServerBackup | undefined>;
 }
 ```
 
-<center>
+<div align='center'>
 <b><span style='color: orange'>Your extension need to inherit from the concrete <code >BaseServerExtension</code> class</span></b>
-</center>
-<br>
+</div>
 
 ## Loading Server Extensions
 
@@ -123,6 +131,14 @@ Emitted every 30 minutes by default. You can change this to any value you want i
 ### `loadExternalServerData`
 
 Called on inside `AttendingServerV2.create()`. Currently, the server will load the first backup provided by any extension. You can also alter this behavior by changing how this function is called inside `AttendingServerV2.create()`.
+
+### `onStudentJoinVC`
+
+Called when a student joins VC through the invite sent after a helper uses `/next`. A voice channel object is guaranteed to exist.
+
+### `onStudentLeaveVC`
+
+Called when a student leaves VC after joining with the invite sent after a helper uses `/next`.
 
 # Queue Level Extensions
 
