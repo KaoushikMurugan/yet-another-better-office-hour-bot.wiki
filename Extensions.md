@@ -140,6 +140,10 @@ Called when a student joins VC through the invite sent after a helper uses `/nex
 
 Called when a student leaves VC after joining with the invite sent after a helper uses `/next`.
 
+### `onServerDelete`
+
+Called when YABOB is kicked from a server. If your extension maintains an internal state in memory, this is the time to run any necessary cleanup.
+
 # Queue Level Extensions
 
 These extensions are loaded when an instance of `HelpQueueV2` is created.
@@ -147,8 +151,7 @@ These extensions are loaded when an instance of `HelpQueueV2` is created.
 ```ts
 interface IQueueExtension {
     onQueueCreate: (
-        queue: Readonly<HelpQueueV2>,
-        display: Readonly<QueueDisplayV2>
+        queue: Readonly<HelpQueueV2>
     ) => Promise<void>;
     onQueueOpen: (queue: Readonly<HelpQueueV2>) => Promise<void>;
     onQueueClose: (queue: Readonly<HelpQueueV2>) => Promise<void>;
@@ -168,13 +171,16 @@ interface IQueueExtension {
         queue: Readonly<HelpQueueV2>,
         students: ReadonlyArray<Helpee>
     ) => Promise<void>;
-    onQueueRenderComplete: (
+    onQueueRender: (
         queue: Readonly<HelpQueueV2>,
-        isClenupRender?: boolean
+        display: Readonly<QueueDisplayV2>
     ) => Promise<void>;
     onQueuePeriodicUpdate: (
         queue: Readonly<HelpQueueV2>,
         isFirstCall: boolean
+    ) => Promise<void>;
+    onQueueDelete: (
+        deletedQueue: Readonly<HelpQueueV2>
     ) => Promise<void>;
 }
 ```
@@ -220,11 +226,8 @@ If you would like your extension to have a custom embed inside a #queue channel,
 
     - This is assigned to each extension during queue create. With this index, `QueueDisplayV2` will help make sure that all embeds are correctly rendered. If any embed gets accidentally deleted and a queue render was triggered, `QueueDisplayV2` will try to re-render the queue embed and extension embeds using the rendering method your extensions provide.
 
-2. Override the `onQueueCreate` methods to get the `QueueDisplayV2` object. None of the other events will emit this object to avoid multiple instances being created.
-
-If your extension's render method can be invoked through external commands without triggering any queue updates, `QueueDisplayV2` will throw a `QueueRenderError` to prompt you that the queue is not safe to re-render. You can handle this by:
-- Using a `.catch()` statement to call `renderNonQueueEmbeds` with the `isCleanupRender` parameter set to true.
-- Use the `/cleanup` command to let the queue clean it up.
+2. Override the `onQueueRender` method and call the `requestNonQueueEmbedRender`. This will send your embeds to the queue display's memory and will be rendered if no other render is happening.
+- If your embed doesn't get rendered, that means your `requestNonQueueEmbedRender` arrived after a recent render. Don't worry, your embed contents are already stored synchronously, so you can use `/cleanup_all` to request another render.
 
 ## Queue Events
 
@@ -256,13 +259,17 @@ When a students is removed from the queue. Happens when a student chooses to lea
 
 When everyone in the queue is removed. Happens when a helper uses `/clear (queue)`. This will not trigger onStudentRemove().
 
-### `onQueueRenderComplete`
+### `onQueueRender`
 
-Called when the queue embed is successfully re-rendered. Override this method and use `display.renderNonQueueEmbeds` and pass in `isCleanupRender` if you want to send your own embeds and let the queue maintain integriy of all embeds.
+Called when the queue embed starts to re-render. Override this method and use `display.requestNonQueueEmbedRender` and pass in the render index if you want to send your own embeds and let the queue maintain integriy of all embeds.
 
 ### `onQueuePeriodicUpdate`
 
-Called every 30 minutes. When a queue is created, it will also be called but with `isFirstCall` set to true.
+Called every 15 minutes. When a queue is created, it will also be called but with `isFirstCall` set to true.
+
+### `onQueueDelete`
+
+Called when a queue is using `gracefulDelete`, which is triggered by /queue remove (as of right now). If your queue extension maintains an internal state in memory, this is the time to run any necessary clean up procedure. 
 
 # Interaction Level Extensions
 
@@ -356,17 +363,18 @@ Similar to `processCommand` but with a button interaction.
 
 # Accessing External Data in Extensions
 
-Extensions at each level are launched with **`Promise.all()`** meaning that extensions that listen to the same event will be started synchronously and YABOB will wait for the last one to finish. To avoid race conditions, we recommend extensions that listen to the same event to NOT WRITE TO the SAME datasource. 
+Extensions at each level are launched with **`Promise.all()`** meaning that extensions that listen to the same event will be started synchronously and YABOB will wait for the last one to finish. To avoid race conditions, we recommend extensions that listen to the same event to NOT WRITE TO the SAME datasource.
 
 # Extensions with Multiple Levels, Managing Internal State
 
-You can use a data object, a state manager class to maintain an **internal shared state**. The calendar extension provides a simple example with the `calendarExtensionStates` object.
+You can use a data object, a state manager class to maintain an **internal shared state**. The calendar extension provides a simple example with the `serverIdCalendarStateMap`.
 
-- When the queue level extensions are loaded, they will push themselves into the `calendarExtensionStates.listeners` array.
+- When the queue level extensions are loaded, they will push themselves into the `serverIdCalendarStateMap.listeners` hashmap.
 
-- The command level extension is only responsible for processing the commands, then write to `calendarExtensionConfig` or update the `calendarNameDiscordIdMap`. After the command extension is done updating the state, it will call `onCalendarExtensionStateChange()` for each listener in the `listeners` array.
-- The queue level extension is only responsible for grabbing events based on the calendar id in `calendar-config.ts` then producing the embed based on the calendar title and the contents in `calendarNameDiscordIdMap`.
+- The command level extension is only responsible for processing the commands, then write to `calendarExtensionConfig` or update the `calendarNameDiscordIdMap`. After the command extension is done updating the state, it will call `onCalendarExtensionStateChange()` for each listener in the `listeners` map. This is a catch-all event for this particular extension, but you can always add more sophisticated ones!
+- The queue level extension is only responsible for grabbing events based on the calendar id in `calendar-config.json` then producing the embed based on the calendar title and the contents in `calendarNameDiscordIdMap`.
+- The `CalendarServerEventListener` class listens for the server delete event and cleans up the `serverIdCalendarStateMap` for this server.
 
-These 2 levels are still decoupled from each other. Command level will not directly affect queue-level's behavior, but they share the calendar id and `calendarNameDiscordIdMap` as an internal state.
+These 2 levels are loosely coupled with each other. Command level will not directly affect queue-level's behavior, but they share the calendar id and `calendarNameDiscordIdMap` as an internal state.
 
 - None of the other extensions will see or interfere with this state.
