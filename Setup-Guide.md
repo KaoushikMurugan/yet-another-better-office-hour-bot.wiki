@@ -4,11 +4,11 @@
 
 </div>
 
-Written on Sep. 2, 2022
+Updated on Sept 15 , 2022
 
 # System Requirements
 
-Install [Node.js V18](https://nodejs.org/en/)
+Install [Node.js](https://nodejs.org/en/), select the `Long Term Support` version (v16.17 at the time of writing)
 
 # Step 1. Discord Developer Account, BOB App ID
 
@@ -100,7 +100,7 @@ git update-index --no-skip-worktree ./src/extensions/extension-credentials/*
 
 and Git will track these files again. Then ignore the changes after updates.
 
-## Attendance Extension Requirements
+## Google Sheet Logging Extension Requirements
 
 ### Service Account Key
 
@@ -149,34 +149,13 @@ Now we have access to google sheets, we just need the sheet itself.
 
    That very long string is your  <span style='color: #ff9186'>**YABOB_GOOGLE_SHEET_ID**</span>.
 
-3. Go to `YABOB/src/extensions/extension-credentials/attendance-config.json`
+3. Go to `YABOB/src/extensions/extension-credentials/google-sheet-config.json`
 
 4. Fill in `YABOB_GOOGLE_SHEET_ID` with the string you just found.
 
 ## Calendar Extension Requirements
 
 ### Google Calendar API
-
-**Before you start (For non UCD CS Tutoring setup)**:
-
-- The built in extension only parses calendar titles for UCD CS Tutoring. Custom parsing function is required to work outside UCD CS Tutoring. You can disable this particular extension by going to `YABOB/src/help-queue/help-queue.ts` and find this line:
-
-    ```ts
-    const queueExtensions = disableExtensions
-            ? []
-            : await Promise.all([
-                CalendarExtension.load(
-                    1, // renderIndex
-                    queueChannel.queueName
-                )
-            ]);
-    ```
-
-    change it to:
-
-    ```ts
-    const queueExtensions = [];
-    ```
 
 1. Create a google calendar.
 
@@ -214,10 +193,8 @@ Now we have access to google sheets, we just need the sheet itself.
     - Put the value of `project_id` into `projectId`
     - Put the value of `private_key` into `privateKey`
     - Put the value of `client_email` into `clientEmail`
-
-    <div align = 'center'>
-    <img width="138" alt="Screen Shot 2022-09-05 at 3 10 25 PM" src="https://user-images.githubusercontent.com/60045212/188516376-853cd435-29ed-440f-8404-23c1f38f27b4.png">
-    </div>
+        
+        <img width="138" alt="Screen Shot 2022-09-05 at 3 10 25 PM" src="https://user-images.githubusercontent.com/60045212/188516376-853cd435-29ed-440f-8404-23c1f38f27b4.png">
 
 # Final Check
 
