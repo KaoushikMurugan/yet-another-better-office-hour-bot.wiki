@@ -12,17 +12,17 @@ The following sections will describe each command/button with this format:
 
 Title: Command name and arguments.
 
-- Arguments with a question mark are optional
+- Arguments with a question mark are **optional**
 
 Access Level: Which roles are required to use the command
 
-Throws: Possible errors that YABOB can throw. YABOB will replay with the error and do nothing if it rejects the command.
+Throws: Possible errors that YABOB can throw. YABOB will reply with the error and do nothing if it rejects the command.
 
 # Command List
 
 ## `/enqueue <queue_name?>`
 
-Adds the user to the back of the queue. If the `queue_name` argument is not specified, the user will be enqueued to the queue where they used the command if a `#queue` channel exists.
+Adds the user to the back of the queue. If the `queue_name` argument is not specified, the user will be enqueued to the queue where they used the command if a `#queue` channel exists in its parent category.
 
 ### Access Level
 
@@ -43,7 +43,7 @@ Anyone.
 
 ## `/leave <queue_name?>`
 
-Removes the user from a queue. If the `queue_name` argument is not specified, the user will be removed from the queue where they used the command if a `#queue` channel exists.
+Removes the user from a queue. If the `queue_name` argument is not specified, the user will be enqueued to the queue where they used the command if a `#queue` channel exists in its parent category.
 
 ### Access Level
 
@@ -72,7 +72,7 @@ Anyone.
 
 ### Throws
 
-Nothing. If there is nobody helping, YABOB will say there's no-one.
+Nothing. If there is nobody helping, YABOB will say there's no-one helping.
 
 ### Example Usage
 
@@ -84,7 +84,7 @@ Nothing. If there is nobody helping, YABOB will say there's no-one.
 
 Open all the queues that the user has a role for and start helping students.
 
-Option `mute_notif`: If set to true, opening the queue will not notify the students who have signed up for notifications.
+Option `mute_notif`: If set to true, opening the queue will not notify the students who have signed up for notifications and the notification group will not be cleared.
 
 ### Access Level
 
@@ -111,7 +111,7 @@ Staff or Bot Admin.
 
 Close the office-hour queues and stop students from entering the queue.
 
-- Students that were in the queue before closing will still be registered for OH and be in the queue for the next OH.
+- Students that were in the queue before closing will remain in the queue for the next office hour.
 
 ### Access Level
 
@@ -176,7 +176,7 @@ Staff or Bot Admin.
 /clear ECS32A
 ```
 
-## `/cleanup <queue_name>`
+## `/cleanup_queue <queue_name>`
 
 Debug feature. If the embeds in a queue were accidentally deleted, this command will ask the queue to perform a clean render.
 
@@ -194,10 +194,10 @@ Bot Admin.
 ### Example Usage
 
 ```bash
-/cleanup ECS32A
+/cleanup_queue ECS32A
 ```
 
-## `/cleanup_help_ch`
+## `/cleanup_help_channels`
 
 Debug feature. If the embeds in a the help channels were accidentally deleted, this command will re-send all the help channel embeds.
 
@@ -214,7 +214,7 @@ Bot Admin.
 ### Example Usage
 
 ```bash
-/cleanup_help_ch
+/cleanup_help_channels
 ```
 
 ## `/queue <add | remove> <queue_name>`
@@ -223,11 +223,11 @@ This command has 2 sub-commands.
 
 `/queue add <queue_name>`
 
-- Creates a new category with the name entered in ``queue_name`` and creates the #queue and #chat text channels within it.
+- Creates a new category with the name entered in `queue_name` and creates the #queue and #chat text channels within it.
 
 `/queue remove <queue_name>`
 
-- Deletes an existing category with the name entered in ``queue_name`` and the channels within it.
+- Deletes an existing category with the name entered in `queue_name` and all the channels within it.
 
 ### Access Level
 
@@ -247,6 +247,11 @@ Bot Admin.
 /queue add ECS32A
 /queue remove ECS32B
 ```
+
+## `/set_after_session_msg`
+
+Sets the message to send to students after they leave the voice channel after receiving help.
+
 
 # Button List
 
