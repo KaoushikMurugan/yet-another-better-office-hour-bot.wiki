@@ -5,7 +5,7 @@
 # Calendar Extension Commands
 
 ## `/set_calendar <calendar_id>`
-Changes the calendar that the queue level extension reads from.
+Changes the calendar that the queue level extension reads from. This will trigger an embed update in all the queues.
 
 ### Access Level
 
@@ -43,7 +43,7 @@ Nothing.
 
 ## `/make_calendar_string <displayName> <queue_1> <queue_2> ...`
 
-Generates a calendar summary string that is guaranteed to be parsable by the extension's parser.
+Generates a calendar summary string that is guaranteed to be parsable by the extension's parser. This will trigger an embed update in all the queues.
 
 ### Access Level
 
@@ -51,7 +51,7 @@ Bot Admin and Staff.
 
 ### Throws
 
-Nothing.
+`CommandParseError` if any of the given queues is not a valid queue category
 
 ### Example Usage
 
@@ -60,6 +60,27 @@ Nothing.
 ```
 
 will return `John - class1, class2`
+
+## `/make_calendar_string_all`
+
+Generates a parsable calendar summary string for ALL the queues this user is approved for. This will trigger an embed update in all the queues.
+
+### Access Level
+
+Bot Admin and Staff.
+
+### Throws
+
+Nothing. (TODO: add an error if the user doesn't have any queue roles)
+
+### Example Usage
+
+```plaintext
+/make_calendar_string_all John
+```
+
+will return `John - class1, class2` if John has the roles class 1 and class 2
+
 
 # Calendar Extension Buttons
 
