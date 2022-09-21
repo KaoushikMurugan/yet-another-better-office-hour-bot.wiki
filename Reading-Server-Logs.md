@@ -8,10 +8,10 @@ By default, the 2 built in command handlers will log to the console with the fol
 ## Commands
 
 ```
-[9/2/2022, 7:42:49 PM] User gigachad2 used /enqueue queue_name:101434927459000003919
+[9/21/2022, 2:38:26 PM] [local-bob-test-0, 12345678987654] User gigachad2 (987234567898765) used /queue add queue_name:ECS 999
 ```
 
-It will have a time stamp in cyan (could be a different color depending on what your terminal think cyan means), then the user's `displayName` and what command they used. The huge number is the channel ID of the `queue_name` argument.
+It will have a time stamp in cyan, server name and id in yellow (could be a different color depending on what your terminal think cyan and yellow means), then the user's `displayName` and what command they used. Everything after `used` is from `command.toString()`
 
 
 ## Buttons
@@ -19,5 +19,5 @@ It will have a time stamp in cyan (could be a different color depending on what 
 Similar format, except that the word wrapped in brackets is the `customId` of the button.
 
 ```
-[9/2/2022, 7:33:59 PM] User gigachad1 used [notif] in queue: class a.
+[9/21/2022, 2:38:26 PM] [local-bob-test-0, 12345678987654] User gigachad2 (987234567898765) pressed [refresh] in queue: ECS 20.
 ```
