@@ -277,13 +277,16 @@ This is a special type of extension. Loaded in the `joinGuild` method in `app.ts
 
 ```ts
 interface IInteractionExtension {
+    serverMap: Collection<string, AttendingServerV2>;
     commandMethodMap: ReadonlyMap<
         string,
-        (interaction: CommandInteraction) => Promise<string | void>
+        (interaction: CommandInteraction) =>
+            Promise<string | undefined>
     >;
     buttonMethodMap: ReadonlyMap<
         string,
-        (interaction: ButtonInteraction) => Promise<string | void>
+        (interaction: ButtonInteraction, queueName: string) =>
+            Promise<string | undefined>
     >;
     slashCommandData: CommandData;
     processCommand: (interaction: CommandInteraction) => Promise<void>;
