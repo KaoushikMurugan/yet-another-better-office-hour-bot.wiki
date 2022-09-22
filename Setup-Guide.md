@@ -4,7 +4,7 @@
 
 </div>
 
-Updated on Sept 15 , 2022
+Updated on Sept 22, 2022
 
 # System Requirements
 
@@ -38,18 +38,22 @@ Install [Node.js](https://nodejs.org/en/), select the `Long Term Support` versio
     git clone https://github.com/KaoushikMurugan/YABOB && cd YABOB
     ```
 
-2. Then make a ``.env`` file in the **current directory** with the following format: (All the right hand sides are strings)
+2. Then go to `src/environment/production.json`, fill in:
 
-    ``` plaintext
-    YABOB_APP_ID = [Insert Discord Application ID here]
-    YABOB_BOT_TOKEN = [Insert Discord BOT Token here]
+    ```json
+    "discordBotCredentials": {
+        "YABOB_APP_ID": "",
+        "YABOB_BOT_TOKEN": ""
+    }
     ```
 
     For example:
 
-     ``` plaintext
-    YABOB_APP_ID = "1234567890"
-    YABOB_BOT_TOKEN = "qwertyuoikhjgSDJAHGiqdhqweKDSHahjsgdzxvcbzxvcmbn"
+    ``` json
+    "discordBotCredentials": {
+        "YABOB_APP_ID": "1234567890",
+        "YABOB_BOT_TOKEN": "qwertyuoikhjgSDJAHGiqdhqweKDSHahjsgdzxvcbzxvcmbn"
+    }
     ```
 
 3. Install all the dependencies:
@@ -64,7 +68,7 @@ Install [Node.js](https://nodejs.org/en/), select the `Long Term Support` versio
     npm run prod -- noExtensions=true
     ```
 
-5. For development run this (prod suppresses all warnings):
+5. For development, fill in `src/environment/development.json`, then run this (separates your dev credentials from production credentials):
 
     ```bash
     npm run dev -- noExtensions=true
@@ -76,29 +80,42 @@ Right now you have a functioning YABOB! To make YABOB more useful and customizab
 
 YABOB comes with 3 built in extensions:
 
-1. **Attendance Extension**: Utilizes Google Sheets to track tutor/helper attendance and make sure they are following their schedules.
+1. **Google Sheet Logging**
 
-2. **Firebase Backup Extension**: Utilizes [Google Firebase Database](https://firebase.google.com/) to backup server data. In case the bot crashes, the most recent snapshot will be stored in firebase and ready to be restored on next startup.
+   Utilizes Google Sheets to track:
 
-3. **Google Calendar Extension (Queue Level & Command Level)**: Utilizes Google Calendar to display upcoming help sessions in the queue.
+   1. Tutor/helper attendance and make sure they are following their schedules.
+   2. Provides insights to how many help sessions are being held.
 
-## Ignoring Credentials
+2. **Firebase Backup**
+
+   Utilizes [Google Firebase Database](https://firebase.google.com/) to backup server data. In case the bot crashes or accidentally shut down, the most recent snapshot will be stored in firebase and ready to be restored on next startup.
+
+3. **Session Calendar**
+
+    Utilizes Google Calendar to display upcoming help sessions in the queue.
+
+## Ignoring Credentials in Git
 
 For development, run this command in the `YABOB` directory:
 
 ``` bash
-git update-index --skip-worktree ./src/extensions/extension-credentials/*
+git update-index --skip-worktree ./src/environment/*.json 
 ```
 
-This will ignore all changes in the credentials directory.
+This will ignore all changes in the credentials json files.
 
 If the file structure changes in the future and requires new commits, run this:
 
 ``` bash
-git update-index --no-skip-worktree ./src/extensions/extension-credentials/*
+git update-index --no-skip-worktree ./src/environment/*.json 
 ```
 
 and Git will track these files again. Then ignore the changes after updates.
+
+## Before we start
+
+For the rest of this section, we will assume that you are setting up for **production use**. For development, fill in `YABOB/src/environment/development.json` instead of `YABOB/src/environment/production.json`
 
 ## Google Sheet Logging Extension Requirements
 
@@ -116,10 +133,16 @@ and Git will track these files again. Then ignore the changes after updates.
 
     <img width="800" alt="Screen Shot 2022-09-01 at 12 10 18 AM" src="https://user-images.githubusercontent.com/60045212/188524386-11b98544-2af1-4d7a-9001-8a34b13363d5.png">
 
-6. Copy the corresponding values of this JSON file into `YABOB/src/extensions/extension-credentials/gcs_service_account_key.json`.
+6. Copy the corresponding values of this JSON file into `YABOB/src/environment/production.json`.
 
-   - `client_email` into `client_email`
-   - `private_key` into `private_key`
+   ```json
+   "googleCloudCredentials": {
+        "client_email": "",
+        "private_key": ""
+    }
+   ```
+
+   This `client_email` is the email of YABOB. We will share the google sheet with this email in the next step.
 
 ### Google Sheets API
 
@@ -135,23 +158,24 @@ Now we have access to google sheets, we just need the sheet itself.
 
 ### Google Sheets ID
 
-1. Create an empty Google Sheet and share the sheet to YABOB's service account email.
+1. Create an empty Google Sheet and share the sheet to YABOB's service account email **with EDIT access**.
 
-    - You can find the email in this field inside `gcs_service_account_key.json`.
-
-        <img width="135" alt="Screen Shot 2022-09-05 at 8 36 12 PM" src="https://user-images.githubusercontent.com/60045212/188541795-71c8e009-2abe-43d7-b2b5-392dba8276f9.png">
+   - This is the `client_email` field under `googleCloudCredentials`
 
 2. The google sheets URL looks like this:
 
    ```plaintext
    https://docs.google.com/spreadsheets/d/<very long string here>/edit
    ```
-
    That very long string is your  <span style='color: #ff9186'>**YABOB_GOOGLE_SHEET_ID**</span>.
 
-3. Go to `YABOB/src/extensions/extension-credentials/google-sheet-config.json`
+3. Go to `YABOB/src/environment/production.json`. Fill in `YABOB_GOOGLE_SHEET_ID` with the string you just found.
 
-4. Fill in `YABOB_GOOGLE_SHEET_ID` with the string you just found.
+    ``` json
+    "googleSheetLogging": {
+        "YABOB_GOOGLE_SHEET_ID": ""
+    }
+    ```
 
 ## Calendar Extension Requirements
 
@@ -161,7 +185,7 @@ Now we have access to google sheets, we just need the sheet itself.
 
 2. Go to that particular calendar's `Settings and Sharing` tab. Tick the **Make available to public** checkbox.
 
-3. Scrolling down will take you do the **Integrate Calendar** Section. Copy the **Calendar ID**. It should end with `calendar.google.com`. This is your <span style='color: #ff9186'>**YABOB_GOOGLE_CALENDAR_ID**</span>
+3. Scrolling down will take you do the **Integrate Calendar** Section. Copy the **Calendar ID**. It should end with `calendar.google.com`. This is your <span style='color: #ff9186'>**YABOB_DEFAULT_CALENDAR_ID**</span> and will be used as a fallback calendar
 
 4. Go to [Google Cloud](console.cloud.google.com), then go to APIs and Services $\to$ Enabled APIs & Services
 
@@ -171,9 +195,16 @@ Now we have access to google sheets, we just need the sheet itself.
 
 7. Now you will be prompted with a long string. You can limit the scopes of this key by following the guide on screen. This is your <span style='color: #ff9186'>**YABOB_GOOGLE_API_KEY**</span>
 
-8. Go to `YABOB/src/extensions/extension-credentials/calendar-config.json`, fill in `YABOB_GOOGLE_CALENDAR_ID` and `YABOB_GOOGLE_API_KEY`.
+8. Go to `YABOB/src/environment/production.json`, fill in
 
-9. Continue to setup the firebase extension (credentials required for calendar backup) 
+    ```json
+    "sessionCalendar": {
+        "YABOB_DEFAULT_CALENDAR_ID": "",
+        "YABOB_GOOGLE_API_KEY": ""
+    }
+    ```
+
+9. Continue to setup the firebase extension (credentials required for calendar id backup)
 
 ## Firebase Extension Requirements
 
@@ -188,17 +219,23 @@ Now we have access to google sheets, we just need the sheet itself.
 
 5. Go to `YABOB/src/extensions/extension-credentials/fbs_service_account_key.json`
 
+    ```json
+    "firebaseCredentials": {
+        "projectId": "",
+        "privateKey": "",
+        "clientEmail": ""
+    }
+    ```
+
 6. From the file you just downloaded:
 
     - Put the value of `project_id` into `projectId`
     - Put the value of `private_key` into `privateKey`
     - Put the value of `client_email` into `clientEmail`
-        
-        <img width="138" alt="Screen Shot 2022-09-05 at 3 10 25 PM" src="https://user-images.githubusercontent.com/60045212/188516376-853cd435-29ed-440f-8404-23c1f38f27b4.png">
 
 # Final Check
 
-Everything field in each of the JSON file in the `extension-credentials` folder should now have a value.
+Everything in `YABOB/src/environment/production.json` should now have a value instead of an empty string.
 
 # Step 4. Running with Extensions
 
