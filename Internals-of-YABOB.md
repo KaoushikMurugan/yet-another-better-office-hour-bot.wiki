@@ -1,2 +1,3 @@
-# Diagram (as of Sept. 7, Temporarily oudated because of major change in queue display) 
-![New BOB-Page-1 drawio](https://user-images.githubusercontent.com/60045212/188992917-5e62fcdc-4e3a-4eeb-bb31-b06b98a0ce2d.png)
+# Diagram
+
+![bob-uml](https://user-images.githubusercontent.com/60045212/191865372-3be484cd-8ecb-4677-888f-573a24a7a148.png)
