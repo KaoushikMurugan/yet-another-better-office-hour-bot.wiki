@@ -372,6 +372,8 @@ Extensions at each level are launched with **`Promise.all()`** meaning that exte
 
 You can use a data object, a state manager class to maintain an **internal shared state**. The calendar extension provides a simple example with the `serverIdCalendarStateMap`.
 
+![session-calendar_diagram](https://user-images.githubusercontent.com/60045212/191892425-04d96295-1247-4efa-ab36-4c553bf6cc8d.png)
+
 - When the queue level extensions are loaded, they will push themselves into the `serverIdCalendarStateMap.listeners` hashmap.
 
 - The command level extension is only responsible for processing the commands, then write to `calendarExtensionConfig` or update the `calendarNameDiscordIdMap`. After the command extension is done updating the state, it will call `onCalendarExtensionStateChange()` for each listener in the `listeners` map. This is a catch-all event for this particular extension, but you can always add more sophisticated ones!
