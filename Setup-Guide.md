@@ -1,7 +1,5 @@
 <div align="center">
-<img width="800" alt="Screen Shot 2022-09-03 at 5 46 50 PM" src="https://user-images.githubusercontent.com/60045212/188292444-a2c0f7d8-92af-4cca-9181-772ced0e77c8.png">
-</h1>
-
+<img  alt="Screen Shot 2022-09-03 at 5 46 50 PM" src="https://user-images.githubusercontent.com/60045212/193724140-02e1696e-1891-40d3-9eff-688fdfacd332.svg">
 </div>
 
 Updated on Sept 22, 2022
