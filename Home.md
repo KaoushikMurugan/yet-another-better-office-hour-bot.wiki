@@ -1,5 +1,5 @@
-<div align='center'>
-<img width="510" alt="Screen Shot 2022-09-03 at 1 51 09 PM" src="https://user-images.githubusercontent.com/60045212/188287306-eda835b8-32b5-43b1-8819-ca6bfb0b55ce.png">
+<div  align='center'>
+<img src="https://user-images.githubusercontent.com/60045212/193723332-d6f4729b-1775-4bd3-ae29-fad245253490.svg"/>
 </div>
 
 # Quick Links
