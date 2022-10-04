@@ -1,5 +1,5 @@
 <div align='center'>
-<img width="886" alt="Screen Shot 2022-09-07 at 3 24 38 PM" src="https://user-images.githubusercontent.com/60045212/188994220-10cb406f-f73b-4a19-af97-43b34a7c40bc.png">
+<img width="886" alt="Screen Shot 2022-09-07 at 3 24 38 PM" src="https://user-images.githubusercontent.com/60045212/193725160-1dec715a-5bdc-442a-a472-efb642b759c7.svg">
 </div>
 
 # Calendar Extension Commands
