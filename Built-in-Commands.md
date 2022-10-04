@@ -1,6 +1,6 @@
 
 <div align="center">
-<img width="800" alt="Screen Shot 2022-09-03 at 5 45 45 PM" src="https://user-images.githubusercontent.com/60045212/188292421-e3301ba5-fdf9-4d1c-a8f4-c985ee04e614.png">
+<img alt="Screen Shot 2022-09-03 at 5 45 45 PM" src="https://user-images.githubusercontent.com/60045212/193724944-992db44e-0def-4a7a-a487-07eead60db7f.svg">
 </div>
 
 
