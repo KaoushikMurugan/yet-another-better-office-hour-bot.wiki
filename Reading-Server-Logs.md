@@ -1,5 +1,5 @@
 <div align="center">
-<img width="800" alt="Screen Shot 2022-09-03 at 5 47 39 PM" src="https://user-images.githubusercontent.com/60045212/188292462-4b6df430-66a6-4e93-9a7b-f423b6970349.png">
+<img alt="Screen Shot 2022-09-03 at 5 47 39 PM" src="https://user-images.githubusercontent.com/60045212/193724795-44113aec-7722-4be3-96dd-ade9fab575b0.svg">
 </div>
 
 # Reading the logs
