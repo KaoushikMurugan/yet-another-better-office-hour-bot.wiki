@@ -1,6 +1,6 @@
 
 <div align="center">
-<img alt="Screen Shot 2022-09-03 at 5 45 45 PM" src="https://user-images.githubusercontent.com/60045212/193724944-992db44e-0def-4a7a-a487-07eead60db7f.svg">
+<img alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201444771-2497c3bc-49db-4914-9c9e-2553d6484a0a.svg">
 </div>
 
 
