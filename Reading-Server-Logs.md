@@ -1,6 +1,7 @@
 <div align="center">
-<img alt="Screen Shot 2022-09-03 at 5 47 39 PM" src="https://user-images.githubusercontent.com/60045212/193724795-44113aec-7722-4be3-96dd-ade9fab575b0.svg">
+<img alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445122-e9598b11-8ac4-4faf-a296-4f64423dd5ba.svg">
 </div>
+
 
 # Reading the logs
 By default, the 2 built in command handlers will log to the console with the following format.
