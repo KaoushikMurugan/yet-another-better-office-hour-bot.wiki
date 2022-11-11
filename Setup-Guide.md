@@ -1,6 +1,7 @@
 <div align="center">
-<img  alt="Screen Shot 2022-09-03 at 5 46 50 PM" src="https://user-images.githubusercontent.com/60045212/193724140-02e1696e-1891-40d3-9eff-688fdfacd332.svg">
+<img  alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201444990-93189076-1b45-45f4-9c2c-4e24efd1faa5.svg">
 </div>
+
 
 Updated on Sept 22, 2022
 
