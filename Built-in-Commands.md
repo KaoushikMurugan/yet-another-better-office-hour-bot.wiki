@@ -1,6 +1,6 @@
 
 <div align="center">
-<img alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201444771-2497c3bc-49db-4914-9c9e-2553d6484a0a.svg">
+<img alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445286-9f7c769e-4b61-4bcd-b3d8-9de23a568f25.svg">
 </div>
 
 
