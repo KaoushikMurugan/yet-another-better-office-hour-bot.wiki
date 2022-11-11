@@ -1,5 +1,5 @@
 <div align ='center'>
-<img src = "https://user-images.githubusercontent.com/60045212/193723898-47eae919-ee87-4b92-b34d-612916ee7e7a.svg"/>
+<img src = "https://user-images.githubusercontent.com/60045212/201445177-f9374552-cf4a-4ded-a1d1-6f92483fcd2c.svg"/>
 </div>
 
 
