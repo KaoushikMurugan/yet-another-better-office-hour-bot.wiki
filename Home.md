@@ -6,9 +6,9 @@
 
 
 
-|**Start Here (☞°∀°)☞**                        |[Setup Guide](https://github.com/KaoushikMurugan/YABOB/wiki/Setup-Guide)                      |
+|**Start Here (☞°∀°)☞**                        |[Using Built-in Commands](https://github.com/KaoushikMurugan/YABOB/wiki/Built-in-Commands)|
 |----------------------------------------------|----------------------------------------------------------------------------------------------|
-|If you are in a server with YABOB       |[Using Built-in Commands](https://github.com/KaoushikMurugan/YABOB/wiki/Built-in-Commands)    |
-|Interested in making extensions for YABOB?|[All about YABOB Extensions](https://github.com/KaoushikMurugan/YABOB/wiki/Extensions)        |
-|Reading the logs                              |[Understanding Server Logs](https://github.com/KaoushikMurugan/YABOB/wiki/Reading-Server-Logs)|
+|<div align='center'>Setting up for development</div>      |<div align='center'>[Setup Guide](https://github.com/KaoushikMurugan/YABOB/wiki/Setup-Guide) </div>  |
+|<div align='center'>Interested in making extensions for YABOB?|<div align='center'>[All about YABOB Extensions](https://github.com/KaoushikMurugan/YABOB/wiki/Extensions)         </div>|
+|<div align='center'>Reading the logs                               </div>|<div align='center'>[Understanding Server Logs](https://github.com/KaoushikMurugan/YABOB/wiki/Reading-Server-Logs) </div>|
 </div>
