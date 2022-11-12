@@ -3,6 +3,8 @@
 </div>
 
 
+**IMPORTANT UPDATE** The entire extension interface is being refactored to support more complicated extensions. The following information is still relevant as of Nov.11, but will be changed soon.
+
 Updated on Sep. 12, 2022
 
 # So you want to build your own extensions...
