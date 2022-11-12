@@ -4,19 +4,19 @@
 </div>
 
 
-Written on Sep. 3, 2022
+Updated on Nov.11, 2022
 
 # Format
 
 The following sections will describe each command/button with this format:
 
-Title: Command name and arguments.
+**Title**: Command name and arguments.
 
 - Arguments with a question mark are **optional**
 
-Access Level: Which roles are required to use the command
+**Access Level**: Which roles are required to use the command
 
-Throws: Possible errors that YABOB can throw. YABOB will reply with the error and do nothing if it rejects the command.
+**Throws**: Possible errors that YABOB can throw. These errors are expected to happen, and YABOB will reply back to the user with the error. YABOB will not modify any internal states if it rejects the command.
 
 # Command List
 
@@ -33,33 +33,40 @@ Anyone.
 `CommandParseError`
 
 - If the specified `queue_name` argument is not a valid queue channel.
+- If the command is used in a channel with no parent category or the category does not have a `#queue` channel.
+
+`QueueError`
+- If the student is already in the queue.
 
 ### Example Usage
 
 ```bash
 /enqueue ECS32A
-/enqueue # left blank, so YABOB will check if the current category has a queue channel
+/enqueue # left blank, YABOB will check if the current category has a queue channel
 ```
 
 ## `/leave <queue_name?>`
 
-Removes the user from a queue. If the `queue_name` argument is not specified, the user will be enqueued to the queue where they used the command if a `#queue` channel exists in its parent category.
+Removes the user from a queue. If the `queue_name` argument is not specified, the user will be removed from the queue where they used the command if a `#queue` channel exists in its parent category.
 
 ### Access Level
 
 Anyone.
 
 ### Throws
+`CommandParseError`
 
-`QueueError` If the student is not in the queue.
+- If the specified `queue_name` argument is not a valid queue channel.
+- If the command is used in a channel with no parent category or the category does not have a `#queue` channel.
 
-`CommandParseError` If the specified category or the current category doesn't have a `#queue` channel.
+`QueueError`
+- If the student is not in the queue.
 
 ### Example Usage
 
 ```bash
 /leave ECS32A
-/leave # left blank, so YABOB will check if the current category has a queue channel
+/leave # left blank, YABOB will check if the current category has a queue channel
 ```
 
 ## `/list-helpers`
@@ -82,36 +89,36 @@ Nothing. If there is nobody helping, YABOB will say there's no-one helping.
 
 ## `/start <mute_notif?>`
 
-Open all the queues that the user has a role for and start helping students.
+Opens all the queues that the user has a role for and start helping students.
 
-Option `mute_notif`: If set to true, opening the queue will not notify the students who have signed up for notifications and the notification group will not be cleared.
+Option `mute_notif`: If set to true, opening the queue will NOT notify the students who have signed up for notifications and the notification group will not be cleared.
 
 ### Access Level
 
 Staff or Bot Admin.
 
 ### Throws
+
+`CommandParseError`
+
+- If the user does not have the Staff or Bot Admin role.
 
 `ServerError`
 
 - If the helper is already helping.
 
-`CommandParseError`
-
-- If the user does not have the Staff or Bot Admin role.
-
 ### Example Usage
 
 ```bash
-/start
-/start mute_notif=True
+/start # notifies everyone in the notif group
+/start mute_notif=True # none of the students will be notified
 ```
 
 ## `/stop`
 
-Close the office-hour queues and stop students from entering the queue.
+Closes the office-hour queues and stop students from entering the queue.
 
-- Students that were in the queue before closing will remain in the queue for the next office hour.
+- Students that were in the queue before closing will remain in the queue for the next office hour session.
 
 ### Access Level
 
@@ -119,13 +126,13 @@ Staff or Bot Admin.
 
 ### Throws
 
-`ServerError`
-
-- If the helper is not currently helping.
-
 `CommandParseError`
 
 - If the user does not have the Staff or Bot Admin role.
+
+`ServerError`
+
+- If the helper is not currently helping.
 
 ### Example Usage
 
@@ -135,7 +142,7 @@ Staff or Bot Admin.
 
 ## `/announce <message> <queue_name?>`
 
-Sends a message to all of the students in all the queues that the helper is approved to help for. If `queue_name` is specified, send the message to that queue only.
+Sends a message to all of the students in all the queues that the helper is approved to help for. If `queue_name` is specified, YABOB will send the message to that queue only.
 
 ### Access Level
 
@@ -147,6 +154,7 @@ Staff or Bot Admin.
 
 - If the user does not have the Staff or Bot Admin role.
 - If the specified queue category does not have a `#queue` channel.
+- If the announcement is longer than 4096 characters. This limit comes from discord's api.
 
 ### Example Usage
 
@@ -169,6 +177,10 @@ Staff or Bot Admin.
 
 - If the user does not have the Staff or Bot Admin role.
 - If the specified queue category does not have a `#queue` channel.
+
+`ServerError`
+
+- If there is no student in any of the queues
 
 ### Example Usage
 
@@ -250,7 +262,33 @@ Bot Admin.
 
 ## `/set_after_session_msg`
 
-Sets the message to send to students after they leave the voice channel after receiving help.
+Sets the message to send to students after they leave the voice channel after receiving help. This particular command will show a form to collect the message and has a limit of 4096 characters.
+
+## `/serious_mode on`, `/serious_mode off`
+
+Removes/Enables all emotions and the hidden cat from the queues
+
+### Access Level
+
+Bot Admin.
+
+### Throws
+`CommandParseError`
+
+- If the user does not have the Bot Admin role.
+
+## `/set_queue_auto_clear`
+Lets the queues clear everyone after a certain amount of time. This command will show a modal asking for the number of hours and minutes to wait before clearing the queue. After enabling this feature, when the queue closes, the timer will be started and a countdown will be shown in the queueu embed.
+
+### Access Level
+
+Bot Admin.
+
+### Throws
+`CommandParseError`
+
+- If the inputs are not valid integers.
+
 
 
 # Button List
@@ -269,6 +307,10 @@ Anyone.
 
 - If the `#queue` channel does not have a parent category.
 
+`QueueError`
+
+- If the student is already in the queue.
+
 ## `[Leave]`
 
 Placed below the queue embed. Removes the user from the queue on button click.
@@ -282,6 +324,10 @@ Anyone.
 `CommandParseError`
 
 - If the `#queue` channel does not have a parent category.
+
+`QueueError`
+
+- If the student not in the queue.
 
 ## `[Notify When Open]`
 
