@@ -5,3 +5,11 @@ Starting with version 4.3, YABOB will post a `/settings` command to your sever a
 - Logging Channel: Which text channel should YABOB send logs to
 - Auto Give Student Role: Whether to automatically give new members the @Student Role upon joining the server
 - Calendar Settings: Which calendar should YABOB read from for the Upcoming Sessions Embed
+# Server Roles
+[Use Existing Roles] Use existing roles named the same as the missing roles. If not found, create new roles.
+
+[Use Existing Roles (@everyone is Student)] Use the @everyone role for the Student role if missing
+
+[Create New Roles] Create brand new roles for the missing roles
+
+[Create New Roles (@everyone is Student)] Use the @everyone role for the Student role if missing
