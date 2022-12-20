@@ -18,4 +18,8 @@ Starting with version 4.3, YABOB will post a `/settings` command to your sever a
 # Queue Auto Clear
 This setting controls whether the queues will automatically clear themselves after closing.
 
-[Set Auto Clear Time] Use the modal to put in the number of hours and minutes to wait before clearing a closed queue. For example, if auto clear is set to `7h 30min`, then after the queue becomes closed, everyone that's still in the queue will be cleared in 7 hours and 30 minutes. 
+[Set Auto Clear Time] Use the modal to put in the number of hours and minutes to wait before clearing a closed queue. For example, if auto clear is set to `9h 0min`, then after the queue becomes closed, everyone that's still in the queue will be cleared in 9 hours.
+Queue channels will also display the timer:
+<div align='center'>
+<img width="383" alt="Screenshot 2022-12-19 at 5 18 19 PM" src="https://user-images.githubusercontent.com/60045212/208558810-367b51da-d425-486f-a216-8727901176bb.png">
+</div>
