@@ -25,8 +25,12 @@ Queue channels will also display the timer:
 </div>
 
 # Logging Channel
-Work in progress
 
+This setting controls which channel should YABOB send logging messages to. The logs will look like the following:
+
+<div align='center'>
+<img width="488" alt="Screenshot 2022-12-19 at 11 16 29 PM" src="https://user-images.githubusercontent.com/60045212/208606091-8357e490-70d4-4abc-9da5-89cd6384bb6a.png">
+</div>
 
 # After Session Message
 Work in progress
