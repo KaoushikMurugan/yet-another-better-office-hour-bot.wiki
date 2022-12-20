@@ -5,6 +5,7 @@ Starting with version 4.3, YABOB will post a `/settings` command to your sever a
 - Logging Channel: Which text channel should YABOB send logs to
 - Auto Give Student Role: Whether to automatically give new members the @Student Role upon joining the server
 - Calendar Settings: Which calendar should YABOB read from for the Upcoming Sessions Embed
+
 # Server Roles
 [Use Existing Roles] Use existing roles named the same as the missing roles. If not found, create new roles.
 
@@ -13,3 +14,8 @@ Starting with version 4.3, YABOB will post a `/settings` command to your sever a
 [Create New Roles] Create brand new roles for the missing roles
 
 [Create New Roles (@everyone is Student)] Use the @everyone role for the Student role if missing
+
+# Queue Auto Clear
+This setting controls whether the queues will automatically clear themselves after closing.
+
+[Set Auto Clear Time] Use the modal to put in the number of hours and minutes to wait before clearing a closed queue. For example, if auto clear is set to `7h 30min`, then after the queue becomes closed, everyone that's still in the queue will be cleared in 7 hours and 30 minutes. 
