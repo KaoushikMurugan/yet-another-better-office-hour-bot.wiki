@@ -23,3 +23,17 @@ Queue channels will also display the timer:
 <div align='center'>
 <img width="383" alt="Screenshot 2022-12-19 at 5 18 19 PM" src="https://user-images.githubusercontent.com/60045212/208558810-367b51da-d425-486f-a216-8727901176bb.png">
 </div>
+
+# Logging Channel
+Work in progress
+
+
+# After Session Message
+Work in progress
+
+# Auto Give Student Role
+Work in progress
+
+# Calendar Settings
+Work in progress
+
