@@ -1,10 +1,8 @@
-
 <div align="center">
 <img alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445286-9f7c769e-4b61-4bcd-b3d8-9de23a568f25.svg">
 </div>
 
-
-Updated on Nov.11, 2022
+Updated on Dec.24, 2022
 
 This page covers all the commands of base YABOB. For extension commands, see the [extension commands page](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands).
 
@@ -14,7 +12,7 @@ The following sections will describe each command/button with this format:
 
 **Title**: Command name and arguments.
 
-- Arguments with a question mark are **optional**
+-   Arguments with a question mark are **optional**
 
 **Access Level**: Which roles are required to use the command
 
@@ -34,11 +32,12 @@ Anyone.
 
 `CommandParseError`
 
-- If the specified `queue_name` argument is not a valid queue channel.
-- If the command is used in a channel with no parent category or the category does not have a `#queue` channel.
+-   If the specified `queue_name` argument is not a valid queue channel.
+-   If the command is used in a channel with no parent category or the category does not have a `#queue` channel.
 
 `QueueError`
-- If the student is already in the queue.
+
+-   If the student is already in the queue.
 
 ### Example Usage
 
@@ -53,16 +52,18 @@ Removes the user from a queue. If the `queue_name` argument is not specified, th
 
 ### Access Level
 
-Anyone.
+Everyone.
 
 ### Throws
+
 `CommandParseError`
 
-- If the specified `queue_name` argument is not a valid queue channel.
-- If the command is used in a channel with no parent category or the category does not have a `#queue` channel.
+-   If the specified `queue_name` argument is not a valid queue channel.
+-   If the command is used in a channel with no parent category or the category does not have a `#queue` channel.
 
 `QueueError`
-- If the student is not in the queue.
+
+-   If the student is not in the queue.
 
 ### Example Usage
 
@@ -103,11 +104,11 @@ Staff or Bot Admin.
 
 `CommandParseError`
 
-- If the user does not have the Staff or Bot Admin role.
+-   If the user does not have the Staff or Bot Admin role.
 
 `ServerError`
 
-- If the helper is already helping.
+-   If the helper is already helping.
 
 ### Example Usage
 
@@ -120,7 +121,7 @@ Staff or Bot Admin.
 
 Closes the office-hour queues and stop students from entering the queue.
 
-- Students that were in the queue before closing will remain in the queue for the next office hour session.
+-   Students that were in the queue before closing will remain in the queue for the next office hour session.
 
 ### Access Level
 
@@ -130,11 +131,11 @@ Staff or Bot Admin.
 
 `CommandParseError`
 
-- If the user does not have the Staff or Bot Admin role.
+-   If the user does not have the Staff or Bot Admin role.
 
 `ServerError`
 
-- If the helper is not currently helping.
+-   If the helper is not currently helping.
 
 ### Example Usage
 
@@ -154,16 +155,60 @@ Staff or Bot Admin.
 
 `CommandParseError`
 
-- If the user does not have the Staff or Bot Admin role.
-- If the specified queue category does not have a `#queue` channel.
-- If the announcement is longer than 4096 characters. This limit comes from discord's api.
+-   If the user does not have the Staff or Bot Admin role.
+-   If the specified queue category does not have a `#queue` channel.
+-   If the announcement is longer than 4096 characters. This limit comes from discord's api.
 
 ### Example Usage
 
 ```bash
-/announce "We are having pizza tonight!" 
+/announce "We are having pizza tonight!"
 /announce "We are having pizza tonight!" ECS32A
 ```
+
+## `/pause`
+
+Marks the user as a helper who has temporarily stopped accepting new students.
+
+### Access Level
+
+Staff, Bot Admin
+
+### Throws
+
+`CommandParseError`
+
+-   If the user does not have the Staff or Bot Admin role.
+
+`ServerError`
+
+-   If the user is not currently helping
+-   If the user is already a paused helper
+
+### Note
+
+If all the helpers of a queue have used `/pause`, this queue will enter the `PAUSED` state that will stop students from joining the queue. Helpers of a `PAUSED` queue can still dequeue students.
+
+-   The queue embed of a `PAUSED` queue will have a yellow embed instead of an aqua embed.
+
+## `/resume`
+
+Exits the `paused` state.
+
+### Access Level
+
+Staff, Bot Admin
+
+### Throws
+
+`CommandParseError`
+
+-   If the user does not have the Staff or Bot Admin role.
+
+`ServerError`
+
+-   If the user is not currently helping
+-   If the user is not a `paused` helper
 
 ## `/clear <queue_name>`
 
@@ -177,12 +222,12 @@ Staff or Bot Admin.
 
 `CommandParseError`
 
-- If the user does not have the Staff or Bot Admin role.
-- If the specified queue category does not have a `#queue` channel.
+-   If the user does not have the Staff or Bot Admin role.
+-   If the specified queue category does not have a `#queue` channel.
 
 `ServerError`
 
-- If there is no student in any of the queues
+-   If there is no student in any of the queues
 
 ### Example Usage
 
@@ -202,8 +247,8 @@ Bot Admin.
 
 `CommandParseError`
 
-- If the user does not have the Bot Admin role.
-- If the specified queue category does not have a `#queue` channel.
+-   If the user does not have the Bot Admin role.
+-   If the specified queue category does not have a `#queue` channel.
 
 ### Example Usage
 
@@ -223,7 +268,7 @@ Bot Admin.
 
 `CommandParseError`
 
-- If the user does not have the Bot Admin role.
+-   If the user does not have the Bot Admin role.
 
 ### Example Usage
 
@@ -237,11 +282,11 @@ This command has 2 sub-commands.
 
 `/queue add <queue_name>`
 
-- Creates a new category with the name entered in `queue_name` and creates the #queue and #chat text channels within it.
+-   Creates a new category with the name entered in `queue_name` and creates the #queue and #chat text channels within it.
 
 `/queue remove <queue_name>`
 
-- Deletes an existing category with the name entered in `queue_name` and all the channels within it.
+-   Deletes an existing category with the name entered in `queue_name` and all the channels within it.
 
 ### Access Level
 
@@ -251,9 +296,9 @@ Bot Admin.
 
 `CommandParseError`
 
-- If the user does not have the Bot Admin role.
-- If a queue with the same name already exists when using `/queue add`
-- If `/queue remove` was invoked in the queue category that the user wants to delete. YABOB will prompt the user to use the command in another text channel.
+-   If the user does not have the Bot Admin role.
+-   If a queue with the same name already exists when using `/queue add`
+-   If `/queue remove` was invoked in the queue category that the user wants to delete. YABOB will prompt the user to use the command in another text channel.
 
 ### Example Usage
 
@@ -275,11 +320,13 @@ Removes/Enables all emotions and the hidden cat from the queues
 Bot Admin.
 
 ### Throws
+
 `CommandParseError`
 
-- If the user does not have the Bot Admin role.
+-   If the user does not have the Bot Admin role.
 
 ## `/set_queue_auto_clear`
+
 Lets the queues clear everyone after a certain amount of time. This command will show a modal asking for the number of hours and minutes to wait before clearing the queue. After enabling this feature, when the queue closes, the timer will be started and a countdown will be shown in the queueu embed.
 
 ### Access Level
@@ -287,10 +334,18 @@ Lets the queues clear everyone after a certain amount of time. This command will
 Bot Admin.
 
 ### Throws
+
 `CommandParseError`
 
-- If the inputs are not valid integers.
+-   If the inputs are not valid integers.
 
+## `/settings`
+
+Brings up the settings menu. See more details in the [Configuration Guide](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Configure-YABOB-Settings-For-Your-Server).
+
+### Access Level
+
+Bot Admin.
 
 
 # Button List
@@ -307,11 +362,11 @@ Anyone.
 
 `CommandParseError`
 
-- If the `#queue` channel does not have a parent category.
+-   If the `#queue` channel does not have a parent category.
 
 `QueueError`
 
-- If the student is already in the queue.
+-   If the student is already in the queue.
 
 ## `[Leave]`
 
@@ -325,11 +380,11 @@ Anyone.
 
 `CommandParseError`
 
-- If the `#queue` channel does not have a parent category.
+-   If the `#queue` channel does not have a parent category.
 
 `QueueError`
 
-- If the student not in the queue.
+-   If the student not in the queue.
 
 ## `[Notify When Open]`
 
@@ -343,11 +398,11 @@ Anyone.
 
 `CommandParseError`
 
-- If the `#queue` channel does not have a parent category.
+-   If the `#queue` channel does not have a parent category.
 
 `QueueError`
 
-- If the user is already in the notification group.
+-   If the user is already in the notification group.
 
 ## `[Remove Notifications]`
 
@@ -361,8 +416,8 @@ Anyone.
 
 `CommandParseError`
 
-- If the `#queue` channel does not have a parent category.
+-   If the `#queue` channel does not have a parent category.
 
 `QueueError`
 
-- If the user is not in the notification group.
+-   If the user is not in the notification group.
