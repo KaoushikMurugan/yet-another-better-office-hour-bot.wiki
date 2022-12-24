@@ -6,6 +6,8 @@
 
 Updated on Nov.11, 2022
 
+This page covers all the commands of base YABOB. For extension commands, see the [extension commands page](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands).
+
 # Format
 
 The following sections will describe each command/button with this format:
