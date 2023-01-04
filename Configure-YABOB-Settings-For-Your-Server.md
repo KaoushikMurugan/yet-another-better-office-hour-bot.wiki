@@ -75,13 +75,11 @@ Sometimes it could be useful to automatically send a message to the students aft
 
 ## Options
 ### Set After Session Message
-Use the modal to input the after session message. All discord markdown syntax is supported.
-
+Use the modal to input the after session message. All discord markdown syntax is supported. You can check which markdown rules are supported on discord [here](https://gist.github.com/matthewzring/9f7bbfd102003963f9be7dbcf7d40e51)
 
 # Auto Give Student Role
 
-Manually assigning the student role to new members could be teadious. This setting configures whether YABOB should automically give the student role to new members.
-
+Manually assigning the student role to new members could be tedious. This setting configures whether YABOB should automatically give the student role to new members.
 
 # Calendar Settings
 
