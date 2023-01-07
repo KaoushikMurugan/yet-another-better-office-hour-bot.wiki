@@ -92,3 +92,9 @@ Work in progress
 # Serious Mode
 
 Work in progress
+
+# Google Sheet Settings
+
+Work in progress
+
+
