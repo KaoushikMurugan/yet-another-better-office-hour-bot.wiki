@@ -84,3 +84,11 @@ Manually assigning the student role to new members could be tedious. This settin
 # Calendar Settings
 
 Work in progress
+
+# Help Topic Prompt
+
+Work in progress
+
+# Serious Mode
+
+Work in progress
