@@ -19,7 +19,7 @@
 4.  YABOB will now ask you to set up the access level roles for your server. If you don't have any roles in the server, you can use either the `[Create New Roles]` or `[Create New Roles (@everyone is student)]` option for quick setup. You can see the full documentation [here](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Configure-YABOB-Settings-For-Your-Server#server-roles).
 
     <div align='center'>
-    <img width="525" alt="Screenshot 2023-01-03 at 8 21 56 PM" src="https://user-images.githubusercontent.com/60045212/211128658-94de22f6-c391-4443-ac5b-ebeceffc6ed1.png">
+    <img width="525" alt="Screenshot 2023-01-03 at 8 21 56 PM" src="https://user-images.githubusercontent.com/60045212/211129036-5946fe37-5cf6-41f2-a4e7-a0ef845dd6ea.png">
     </div>
 
     After you make a choice, YABOB will save your settings and update the message:
@@ -28,7 +28,7 @@
     <img width="525" alt="Screenshot 2023-01-03 at 8 21 56 PM" src="https://user-images.githubusercontent.com/60045212/211128775-4faa109b-fddd-4a30-a688-2c9bd09a43bb.png">
     </div>
 
-5.  Now you are ready to create queues! In your server, use `/queue add` to create some new queues.
+5.  Now you are ready to create queues! In your server, use [`/queue add`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#queue-add--remove-queue_name) to create some new queues.
 
 6.  (Optional) You can batch create office hour voice channels easily with `/create_offices`. YABOB will configure the voice channel permissions for you based on the roles you selected in step 6.
 
