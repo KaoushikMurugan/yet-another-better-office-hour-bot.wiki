@@ -30,7 +30,7 @@
 
 5.  Now you are ready to create queues! In your server, use [`/queue add`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#queue-add--remove-queue_name) to create some new queues.
 
-6.  (Optional) You can batch create office hour voice channels easily with `/create_offices`. YABOB will configure the voice channel permissions for you based on the roles you selected in step 6.
+6.  (Optional) You can batch create office hour voice channels easily with [`/create_offices`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#create_offices-category_name-office_name-number_of_offices). YABOB will configure the voice channel permissions for you based on the roles you selected in step 4.
 
 7.  (Optional) You can further configure YABOB settings with the `/settings` command. Learn more about YABOB settings [here](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Configure-YABOB-Settings-For-Your-Server).
 
