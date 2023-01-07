@@ -1,5 +1,10 @@
 **This setup guide applies to YABOB v4.3 and above.**
 
+## Video Guide
+
+[![IMG](https://img.youtube.com/vi/e7CpJED-c7w/0.jpg)](https://www.youtube.com/watch?v=e7CpJED-c7w)
+
+## Text Guide
 1.  Create a discord server
 2.  Use the [invite link](https://discord.com/oauth2/authorize?client_id=967586305959657482&permissions=8&scope=bot) to invite YABOB to your server
 3.  If other roles exist on your server, YABOB will send you a direct message asking you to give it the highest role. The message will look like:
