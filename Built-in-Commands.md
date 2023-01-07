@@ -2,7 +2,7 @@
 <img alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445286-9f7c769e-4b61-4bcd-b3d8-9de23a568f25.svg">
 </div>
 
-Updated on Dec.24, 2022
+Updated on Jan. 6 2023
 
 This page covers all the commands of base YABOB. For extension commands, see the [extension commands page](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands).
 
@@ -235,6 +235,31 @@ Staff or Bot Admin.
 /clear ECS32A
 ```
 
+## `/clear_all`
+
+Clears all queues on this server
+
+### Access Level
+
+Staff or Bot Admin.
+
+### Throws
+
+`CommandParseError`
+
+-   If the user does not have the Staff or Bot Admin role.
+-   If the specified queue category does not have a `#queue` channel.
+
+`ServerError`
+
+-   If there is no student in any of the queues
+
+### Example Usage
+
+```bash
+/clear_all
+```
+
 ## `/cleanup_queue <queue_name>`
 
 Debug feature. If the embeds in a queue were accidentally deleted, this command will ask the queue to perform a clean render.
@@ -255,6 +280,21 @@ Bot Admin.
 ```bash
 /cleanup_queue ECS32A
 ```
+
+## `/cleanup_all`
+
+Same as `/cleanup_queue` but affects all the queues.
+
+### Access Level
+
+Bot Admin.
+
+### Throws
+
+`CommandParseError`
+
+-   If the user does not have the Bot Admin role.
+-   If the specified queue category does not have a `#queue` channel.
 
 ## `/cleanup_help_channels`
 
@@ -327,7 +367,7 @@ Bot Admin.
 
 ## `/set_queue_auto_clear`
 
-Lets the queues clear everyone after a certain amount of time. This command will show a modal asking for the number of hours and minutes to wait before clearing the queue. After enabling this feature, when the queue closes, the timer will be started and a countdown will be shown in the queueu embed.
+Lets the queues clear everyone after a certain amount of time. This command will show a modal asking for the number of hours and minutes to wait before clearing the queue. After enabling this feature, when the queue closes, the timer will be started and a countdown will be shown in the queue embed.
 
 ### Access Level
 
@@ -347,6 +387,37 @@ Brings up the settings menu. See more details in the [Configuration Guide](https
 
 Bot Admin.
 
+## `/create_offices <category_name> <office_name> <number_of_offices>`
+
+Batch creates voice channels with pre-configured permissions. As of 4.3, voice channels created with this command only allows Bot Admin and Staff to have direct access to the channels. Students can see and join the channels only when they are dequeued.
+
+## Options
+
+`category_name`: The name of the category that holds all the voice channels.
+
+`office_name`: The prefix of each voice channel.
+
+`number_of_offices`: How many channels to create
+
+### Access Level
+
+Bot Admin.
+
+### Throws
+
+`CommandParseError`
+
+-   If the inputs of `category_name` or `office_name` are not valid discord channel names.
+
+-   If the input of `number_of_offices` is not a valid integer
+
+### Example
+```bash
+/create_offices "Offices Hour Voice Channels" "office" 5
+```
+creates the following:
+
+<img width="225" alt="Screenshot 2023-01-06 at 7 37 57 PM" src="https://user-images.githubusercontent.com/60045212/211129591-fdc19d53-d493-4fa1-9ba4-bb22fd5665e5.png">
 
 # Button List
 
