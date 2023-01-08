@@ -170,6 +170,9 @@ Staff or Bot Admin.
 
 Marks the user as a helper who has temporarily stopped accepting new students.
 
+![pause](https://user-images.githubusercontent.com/60045212/211220914-9a5de922-f5a0-48da-80b0-a8280f247dc3.gif)
+
+
 ### Access Level
 
 Staff, Bot Admin
