@@ -3,13 +3,11 @@
 <br>
 <br>
 
-
-
-| **Start Here (☞°∀°)☞**                                         | [Inviting YABOB to a New Server](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Inviting-YABOB-to-a-New-Server) |
-| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-|<div align='center'>Using the Commands</div>|<div align='center'>[Built-in Commands](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands)<br>[Extension Commands](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands)</div>|
-| <div align='center'>Interested in making extensions for YABOB? | <div align='center'>[All about YABOB Extensions](https://github.com/KaoushikMurugan/YABOB/wiki/Extensions) </div>                           |
-| <div align='center'>Reading the logs </div>                    | <div align='center'>[Understanding Server Logs](https://github.com/KaoushikMurugan/YABOB/wiki/Reading-Server-Logs) </div>                   |
-| <div align='center'>Setting up for development</div>           | <div align='center'>[Setup Guide](https://github.com/KaoushikMurugan/YABOB/wiki/Setup-Guide) </div>                                         |
+| <div align='center'>**Start Here (☞°∀°)☞** </div>                    | [Inviting YABOB to a New Server](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Inviting-YABOB-to-a-New-Server)                                                                                                                                 |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| <div align='center'>Hosting your first office hour</div>             | <div align='center'>[How to host office hours](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/How-to-Host-Office-Hours-with-YABOB)</div>                                                                                                        |
+| <div align='center'>Using the Commands</div>                         | <div align='center'>[Built-in Commands](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands)<br>[Extension Commands](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands)</div> |
+| <div align='center'>Interested in making extensions for YABOB?</div> | <div align='center'>[All about YABOB Extensions](https://github.com/KaoushikMurugan/YABOB/wiki/Extensions) </div>                                                                                                                                                           |
+| <div align='center'>Setting up for development</div>                 | <div align='center'>[Dev Setup Guide](https://github.com/KaoushikMurugan/YABOB/wiki/Setup-Guide) </div>                                                                                                                                                                         |
 
 </div>
