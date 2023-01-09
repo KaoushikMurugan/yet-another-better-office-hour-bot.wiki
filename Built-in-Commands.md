@@ -235,7 +235,9 @@ Staff or Bot Admin.
 
 Marks the user as a helper who has temporarily stopped accepting new students. When new students join the queue, this helper will not be notified.
 
-![pause](https://user-images.githubusercontent.com/60045212/211220914-9a5de922-f5a0-48da-80b0-a8280f247dc3.gif)
+<div align='center'>
+<img alt="pause command" src="https://user-images.githubusercontent.com/60045212/211220914-9a5de922-f5a0-48da-80b0-a8280f247dc3.gif">
+</div>
 
 ### Access Level
 
@@ -257,6 +259,10 @@ Staff, Bot Admin
 If all the helpers of the a queue have used `/pause`, this queue will enter the `PAUSED` state that will stop students from joining the queue. Helpers of a `PAUSED` queue can still dequeue students. As of v4.3, ALL helpers of the same queue must use `/pause` to make the queue `PAUSED`.
 
 -   The queue embed of a `PAUSED` queue will have a yellow embed instead of an aqua embed.
+    <div align='center'>
+    <img width="400" alt="Screenshot 2023-01-08 at 5 07 58 PM" src="https://user-images.githubusercontent.com/60045212/211227978-934bda64-3485-4933-80a7-5d2810a73db5.png">
+
+    </div>
 
 ## `/resume`
 
@@ -442,9 +448,17 @@ This command has 2 sub commands
 
 -   Removes all emotions and the hidden cat from the queues
 
+<div align='center'>
+    <img width="400" alt="Screenshot 2023-01-08 at 5 11 04 PM" src="https://user-images.githubusercontent.com/60045212/211228074-910aefb5-d8b9-40c6-98d3-cf944a01d2d4.png">
+</div>
+
 `/serious_mode off`
 
 -   Enables all emotions and the hidden cat from the queues
+
+<div align='center'>
+    <img width="400" alt="Screenshot 2023-01-08 at 5 11 25 PM" src="https://user-images.githubusercontent.com/60045212/211228094-98d62e9c-8a5a-4926-bcf6-ccbaa65cab51.png">
+</div>
 
 ### Access Level
 
@@ -545,13 +559,13 @@ This command has 2 subcommands.
 -   YABOB will start showing students a modal that asks them what topic do they need help with. Students are not required to submit the modal, and they will still be queued if they don't submit.
 
 <div align='center'>
-<img width="451" alt="Screenshot 2023-01-08 at 5 03 13 PM" src="https://user-images.githubusercontent.com/60045212/211227818-bbeed230-c9bc-439a-8a31-f72d2c9498de.png">
+<img width="400" alt="Screenshot 2023-01-08 at 5 03 13 PM" src="https://user-images.githubusercontent.com/60045212/211227818-bbeed230-c9bc-439a-8a31-f72d2c9498de.png">
 </div>
 
 Once the student submits this modal, all helpers of this queue will see:
 
 <div align='center'>
-<img width="325" alt="Screenshot 2023-01-08 at 5 05 10 PM" src="https://user-images.githubusercontent.com/60045212/211227887-0e9f0e6f-0a52-4220-a7a2-4a75a06c0907.png">
+<img width="400" alt="Screenshot 2023-01-08 at 5 05 10 PM" src="https://user-images.githubusercontent.com/60045212/211227887-0e9f0e6f-0a52-4220-a7a2-4a75a06c0907.png">
 </div>
 
 `/prompt_help_topic off`
@@ -615,7 +629,7 @@ Bot Admin.
 Running this command creates the following:
 
 <div align='center'>
-<img width="225" alt="Screenshot 2023-01-06 at 7 37 57 PM" src="https://user-images.githubusercontent.com/60045212/211129591-fdc19d53-d493-4fa1-9ba4-bb22fd5665e5.png">
+<img width="400" alt="Screenshot 2023-01-06 at 7 37 57 PM" src="https://user-images.githubusercontent.com/60045212/211129591-fdc19d53-d493-4fa1-9ba4-bb22fd5665e5.png">
 </div>
 
 ## `/help`
@@ -635,6 +649,13 @@ Student and above.
 Nothing.
 
 # Button List
+
+This section covers these buttons:
+
+<div align='center'>
+<img width="400" alt="Screenshot 2023-01-08 at 5 14 03 PM" src="https://user-images.githubusercontent.com/60045212/211228232-35a36115-6d08-4dc8-96d2-2540b7103fc1.png">
+
+</div>
 
 ## `[Join]`
 
