@@ -6,6 +6,57 @@ Updated on Jan. 8 2023
 
 This page covers all the commands of base YABOB. For extension commands, see the [extension commands page](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands).
 
+# Table of Commands
+
+-   [`/enqueue`](#enqueue)
+-   [`/leave`](#leave)
+-   [`/list_helpers`](#list_helpers)
+
+-   [`/start`](#start)
+
+-   [`/stop`](#stop)
+
+-   [`/next`](#next)
+
+-   [`/announce`](#announce)
+
+-   [`/pause`](#pause)
+
+-   [`/resume`](#resume)
+
+-   [`/clear`](#clear)
+
+-   [`/clear_all`](#clear_all)
+
+-   [`/cleanup_queue`](#cleanup_queue)
+
+-   [`/cleanup_all`](#cleanup_all)
+
+-   [`/cleanup_help_channels`](#cleanup_help_channels)
+
+-   [`/queue`](#queue)
+
+-   [`/set_after_session_msg`](#set_after_session_msg)
+-   [`/serious_mode`](#serious_mode)
+
+-   [`/set_queue_auto_clear`](#set_queue_auto_clear)
+
+-   [`/set_logging_channel`](#set_logging_channel)
+
+-   [`/stop_logging`](#stop_logging)
+
+-   [`/set_roles`](#set_roles)
+
+-   [`/prompt_help_topic`](#prompt_help_topic)
+
+-   [`/settings`](#settings)
+
+-   [`/create_offices`](#create_offices)
+
+-   [`/help`](#help)
+
+-   [`/auto_give_student_role`](#auto_give_student_role)
+
 # Format
 
 The following sections will describe each command/button with this format:
@@ -566,6 +617,8 @@ This command has 2 subcommands.
 
 -   YABOB will start showing students a modal that asks them what topic do they need help with. Students are not required to submit the modal, and they will still be queued if they don't submit.
 
+-   This modal is shown when the student uses `/enqueue` or `[Join]`
+
 <div align='center'>
 <img width="400" alt="Screenshot 2023-01-08 at 5 03 13 PM" src="https://user-images.githubusercontent.com/60045212/211227818-bbeed230-c9bc-439a-8a31-f72d2c9498de.png">
 </div>
@@ -578,7 +631,7 @@ Once the student submits this modal, all helpers of this queue will see:
 
 `/prompt_help_topic off`
 
--   YABOB will not show students the Help Topic modal. Students will be directly enqueued when they use `/enqueue` or the `[JOIN]` button.
+-   YABOB will not show students the Help Topic modal. Students will be directly enqueued when they use `/enqueue` or the `[Join]` button.
 
 ### Access Level
 
@@ -624,6 +677,8 @@ Bot Admin.
 
 `CommandParseError`
 
+-   If the user does not have the Bot Admin role.
+
 -   If the inputs of `category_name` or `office_name` are not valid discord channel names.
 
 -   If the input of `number_of_offices` is not a valid integer
@@ -655,6 +710,30 @@ Student and above.
 ### Throws
 
 Nothing.
+
+## `/auto_give_student_role`
+
+This command has 2 sub commands.
+
+`/auto_give_student_role on`
+
+-   YABOB will automatically give new members the `@Student` access level role. The role will be given as soon as new members join the server.
+
+-   If the `@everyone` role is the students role, this setting is ignored.
+
+`/auto_give_student_role off`
+
+-   YABOB will not automatically give new members the `@Student` access level role. Students need to be manually assigned this role.
+
+### Access Level
+
+Bot Admin.
+
+### Throws
+
+`CommandParseError`
+
+-   If the user does not have the Bot Admin role.
 
 # Button List
 
