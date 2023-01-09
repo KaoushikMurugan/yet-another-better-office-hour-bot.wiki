@@ -1,8 +1,13 @@
+<div align='center'>
+<img src="https://user-images.githubusercontent.com/60045212/211231420-f7d9f46a-507a-4e60-a554-4d99ac4e0dc7.svg"/>
+</div>
+
 **This setup guide applies to YABOB v4.3 and above.**
 
 ## Video Guide
 
-[![IMG](https://img.youtube.com/vi/e7CpJED-c7w/0.jpg)](https://www.youtube.com/watch?v=e7CpJED-c7w)
+<a href='https://www.youtube.com/watch?v=e7CpJED-c7w' target="_blank"><img alt='YouTube' src='https://img.shields.io/badge/Youtube_link-100000?style=for-the-badge&logo=YouTube&logoColor=white&labelColor=ff0000&color=ff0000'/></a>
+
 
 ## Text Guide
 1.  Create a discord server
