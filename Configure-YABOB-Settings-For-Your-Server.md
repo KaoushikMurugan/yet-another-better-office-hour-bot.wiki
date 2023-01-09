@@ -18,21 +18,29 @@ YABOB needs to know which roles to interpret at `Bot Admin`, `Staff`, and `Stude
 
 ## Options
 
-### Use Existing Roles
+### Use Existing Roles 
+
+<img width="175" alt="Screenshot 2023-01-09 at 11 37 05 AM" src="https://user-images.githubusercontent.com/60045212/211393099-a8b07bef-3e12-4db9-9181-4d6b21a719c7.png">
 
 Use existing roles named the same as the missing roles. If not found, create new roles.
 
 ### Use Existing Roles (@everyone is Student)
 
+<img width="316" alt="Screenshot 2023-01-09 at 11 37 58 AM" src="https://user-images.githubusercontent.com/60045212/211393265-dca15d7b-f53b-4d81-8815-82bfad1aeb39.png">
+
 Same as [Use Existing Roles](#use-existing-roles), but use the @everyone role for the Student role if missing
 
 ### Create New Roles
+
+<img width="172" alt="Screenshot 2023-01-09 at 11 38 25 AM" src="https://user-images.githubusercontent.com/60045212/211393351-24dd7814-9e62-4368-b696-62558ef2250f.png">
 
 Create brand new roles for the missing roles.
 
 **⚠ Warning ⚠** If roles named Bot Admin, Staff, or Student already exist, duplicate roles will be created.
 
 ### Create New Roles (@everyone is Student)
+
+<img width="311" alt="Screenshot 2023-01-09 at 11 38 45 AM" src="https://user-images.githubusercontent.com/60045212/211393406-b7af3ea4-2f63-4068-bd61-0f3642c8e9e4.png">
 
 Same as [Create New Roles](#create-new-roles), but use the @everyone role for the Student role if missing
 
@@ -52,7 +60,7 @@ Use the modal to put in the number of hours and minutes to wait before clearing 
 Queue channels will also display the timer:
 
 <div align='center'>
-<img width="383" alt="Screenshot 2022-12-19 at 5 18 19 PM" src="https://user-images.githubusercontent.com/60045212/208558810-367b51da-d425-486f-a216-8727901176bb.png">
+<img width="450" alt="Screenshot 2022-12-19 at 5 18 19 PM" src="https://user-images.githubusercontent.com/60045212/208558810-367b51da-d425-486f-a216-8727901176bb.png">
 </div>
 
 # Logging Channel
@@ -60,7 +68,7 @@ Queue channels will also display the timer:
 This setting controls which channel should YABOB send logging messages to. The logs will look like the following:
 
 <div align='center'>
-<img width="488" alt="Screenshot 2022-12-19 at 11 16 29 PM" src="https://user-images.githubusercontent.com/60045212/208606091-8357e490-70d4-4abc-9da5-89cd6384bb6a.png">
+<img width="450" alt="Screenshot 2022-12-19 at 11 16 29 PM" src="https://user-images.githubusercontent.com/60045212/208606091-8357e490-70d4-4abc-9da5-89cd6384bb6a.png">
 </div>
 
 All command usages, button presses, and errors will be sent to this channel.
@@ -70,7 +78,7 @@ All command usages, button presses, and errors will be sent to this channel.
 Sometimes it could be useful to automatically send a message to the students after they finish receiving help, such as asking for feedbacks. Here's an example message:
 
 <div align='center'>
-<img width="533" alt="Screenshot 2022-12-24 at 12 43 00 AM" src="https://user-images.githubusercontent.com/60045212/209428485-94e515e2-9c21-415d-bb2c-387b536c42d8.png">
+<img width="450" alt="Screenshot 2022-12-24 at 12 43 00 AM" src="https://user-images.githubusercontent.com/60045212/209428485-94e515e2-9c21-415d-bb2c-387b536c42d8.png">
 </div>
 
 ## Options
