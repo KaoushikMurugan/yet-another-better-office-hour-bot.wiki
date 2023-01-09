@@ -8,54 +8,32 @@ This page covers all the commands of base YABOB. For extension commands, see the
 
 # Table of Commands
 
+-   [`/announce`](#announce)
+-   [`/auto_give_student_role`](#auto_give_student_role)
+-   [`/cleanup_all`](#cleanup_all)
+-   [`/cleanup_help_channels`](#cleanup_help_channels)
+-   [`/cleanup_queue`](#cleanup_queue)
+-   [`/clear_all`](#clear_all)
+-   [`/clear`](#clear)
+-   [`/create_offices`](#create_offices)
 -   [`/enqueue`](#enqueue)
+-   [`/help`](#help)
 -   [`/leave`](#leave)
 -   [`/list_helpers`](#list_helpers)
-
--   [`/start`](#start)
-
--   [`/stop`](#stop)
-
 -   [`/next`](#next)
-
--   [`/announce`](#announce)
-
 -   [`/pause`](#pause)
-
--   [`/resume`](#resume)
-
--   [`/clear`](#clear)
-
--   [`/clear_all`](#clear_all)
-
--   [`/cleanup_queue`](#cleanup_queue)
-
--   [`/cleanup_all`](#cleanup_all)
-
--   [`/cleanup_help_channels`](#cleanup_help_channels)
-
--   [`/queue`](#queue)
-
--   [`/set_after_session_msg`](#set_after_session_msg)
--   [`/serious_mode`](#serious_mode)
-
--   [`/set_queue_auto_clear`](#set_queue_auto_clear)
-
--   [`/set_logging_channel`](#set_logging_channel)
-
--   [`/stop_logging`](#stop_logging)
-
--   [`/set_roles`](#set_roles)
-
 -   [`/prompt_help_topic`](#prompt_help_topic)
-
+-   [`/queue`](#queue)
+-   [`/resume`](#resume)
+-   [`/serious_mode`](#serious_mode)
+-   [`/set_after_session_msg`](#set_after_session_msg)
+-   [`/set_logging_channel`](#set_logging_channel)
+-   [`/set_queue_auto_clear`](#set_queue_auto_clear)
+-   [`/set_roles`](#set_roles)
 -   [`/settings`](#settings)
-
--   [`/create_offices`](#create_offices)
-
--   [`/help`](#help)
-
--   [`/auto_give_student_role`](#auto_give_student_role)
+-   [`/start`](#start)
+-   [`/stop_logging`](#stop_logging)
+-   [`/stop`](#stop)
 
 # Format
 
