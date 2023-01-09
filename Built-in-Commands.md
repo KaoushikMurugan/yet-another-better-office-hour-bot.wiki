@@ -10,16 +10,18 @@ This page covers all the commands of base YABOB. For extension commands, see the
 
 The following sections will describe each command/button with this format:
 
-**Title**: Command name (and subcommands if applicable).
+**Title**: Command name.
 
-**Options**: Possible arguments of this command
+**Options**: Possible arguments of this command.
 
 -   Arguments with a question mark are **optional**
 
-**Access Level**: The lowest required role to access the command
+**Access Level**: The lowest required access level role to access the command.
 
 -   The roles are ordered (From high to low): Bot Admin > Staff > Student
--   EX. If the access level specifies `Student`, then Bot Admin and Staff also has access to this command. But if the access level is `Bot Admin`, then Staff and Student does not have access.
+-   Example: If the access level specifies `Student`, then Bot Admin and Staff also has access to this command. But if the access level is `Bot Admin`, then Staff and Student does not have access.
+
+-   If you have the [administrator permission](https://discord.com/moderation/1500000176222-201-permissions-on-discord#title-2) of a server, you are not required to have any access level roles.
 
 **Throws**: Possible errors that YABOB can throw. These errors are expected to happen, and YABOB will reply back to the user with the error. YABOB will not modify any internal states if it rejects the command.
 
@@ -87,7 +89,7 @@ Student.
 /leave # left blank, YABOB will check if the current category has a queue channel
 ```
 
-## `/list-helpers`
+## `/list_helpers`
 
 Lists all the helpers that are currently helping
 
@@ -97,7 +99,7 @@ Student.
 
 ### Throws
 
-Nothing. If there is nobody helping, YABOB will say there's no-one helping.
+Nothing.
 
 ### Example Usage
 
@@ -477,6 +479,12 @@ Lets the queues clear everyone after a certain amount of time. This command will
 -   Maximum timeout is 100 hours and 39 minutes. (99 hours 99 minutes)
 
 -   If there's a running timer when this command is used, the old timer will be discarded and a new timer with the new timeout will be started.
+
+A running timer looks like this:
+
+<div align='center'>
+<img width="400" alt="Screenshot 2023-01-08 at 5 27 04 PM" src="https://user-images.githubusercontent.com/60045212/211228798-ba00a660-1ae4-4670-a71f-7d3481a8c969.png">
+</div>
 
 ### Access Level
 
