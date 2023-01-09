@@ -287,7 +287,7 @@ Staff, Bot Admin
 
 ### Note: `PAUSED` queues
 
-If all the helpers of the a queue have used `/pause`, this queue will enter the `PAUSED` state that will stop students from joining the queue. Helpers of a `PAUSED` queue can still dequeue students. As of v4.3, ALL helpers of the same queue must use `/pause` to make the queue `PAUSED`.
+If all the helpers of the same queue have used `/pause`, this queue will enter the `PAUSED` state that will stop students from joining the queue. Helpers of a `PAUSED` queue can still dequeue students. As of v4.3, ALL helpers of the same queue must use `/pause` to make the queue `PAUSED`.
 
 -   The queue embed of a `PAUSED` queue will have a yellow embed instead of an aqua embed.
     <div align='center'>
