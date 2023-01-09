@@ -58,11 +58,11 @@ The following sections will describe each command/button with this format:
 
 ## `/enqueue`
 
-Adds the user to the back of the queue. If the `queue_name` argument is not specified, the user will be enqueued to the queue where they used the command if a `#queue` channel exists in its parent category.
+Adds the user to the back of the queue.
 
 ### Options
 
-`queue_name?` - specifies which queue to join
+`queue_name?` - specifies which queue to join. If not specified, the user will be enqueued to the queue where they used the command if a `#queue` channel exists in its parent category.
 
 ### Access Level
 
@@ -73,7 +73,7 @@ Student and above.
 `CommandParseError`
 
 -   If the specified `queue_name` argument is not a valid queue channel.
--   If the command is used in a channel with no parent category or the category does not have a `#queue` channel.
+-   If the command is used without specifying `queue_name`, and it's used in a channel with no parent category or the category does not have a `#queue` channel.
 -   If the user does not have the student role.
 
 `QueueError`
@@ -240,6 +240,7 @@ Sends a message to all of the students in all the queues that the helper is appr
 ### Options
 
 `message` - Required Parameter. The announcement message content.
+
 `<queue_name?>` - Which queue to send the announcement to. If not specified, YABOB will send the message to all the queues that the helper has a role of.
 
 ### Access Level
