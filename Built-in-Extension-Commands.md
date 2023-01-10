@@ -96,5 +96,6 @@ Anyone.
 
 Nothing.
 
+# Google Sheet Logging Extension Commands
 
 
