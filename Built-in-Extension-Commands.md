@@ -2,6 +2,8 @@
 <img  alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445211-c8c3d1da-1cbf-4942-8504-301e2a5a5f8f.svg">
 </div>
 
+Updated Jan.9, 2023
+
 # What are YABOB Extensions?
 
 Since the beginning of YABOB v4.0, we switched over to a new implementation that separates base YABOB and YABOB extensions. This has enabled YABOB to have significantly better performance and allows us to develop new features more quickly.
