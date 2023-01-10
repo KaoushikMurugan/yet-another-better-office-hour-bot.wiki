@@ -779,7 +779,7 @@ Anyone.
 
 ## `[Remove Notifications]`
 
-Adds the user to the notification group for that queue on button click. The user will be automatically removed from the notification group once the queue is open.
+Removes the user from the notification group for that queue on button click.
 
 ### Access Level
 
