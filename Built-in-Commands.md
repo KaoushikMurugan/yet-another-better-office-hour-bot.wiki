@@ -213,15 +213,12 @@ Staff and Bot Admin.
 `CommandParseError`
 
 -   If the user does not have the Staff or Bot Admin role.
-
 -   If the specified `queue_name` is not a valid queue category
 
 `ServerError`
 
 -   If there's no student to dequeue.
-
 -   If the specified `user` is not found in any of the queues.
-
 -   If the specified `user` is not found in the specified `queue_name`.
 
 ### Example Usage
@@ -239,9 +236,9 @@ Sends a message to all of the students in all the queues that the helper is appr
 
 ### Options
 
-`message` - Required Parameter. The announcement message content.
+`message` - Required. The announcement message content.
 
-`<queue_name?>` - Which queue to send the announcement to. If not specified, YABOB will send the message to all the queues that the helper has a role of.
+`queue_name?` - Which queue to send the announcement to. If not specified, YABOB will send the message to all the queues that the helper has a role of.
 
 ### Access Level
 
@@ -446,7 +443,6 @@ This command has 2 sub-commands.
 `queue_name` - Required Parameter
 
 -   For `/queue add`, this is a string of the name of the new queue
-
 -   For `/queue remove`, this is the name of the existing queue
 
 ### Access Level
@@ -506,8 +502,7 @@ Bot Admin.
 
 Lets the queues clear everyone after a certain amount of time. This command will show a form asking for the number of hours and minutes to wait before clearing the queue. After enabling this feature, when the queue closes, the timer will be started and a countdown will be shown in the queue embed.
 
--   Maximum timeout is 100 hours and 39 minutes. (99 hours 99 minutes)
-
+-   Maximum timeout is 100 hours and 39 minutes. (If 99 hours 99 minutes is entered into the textbox)
 -   If there's a running timer when this command is used, the old timer will be discarded and a new timer with the new timeout will be started.
 
 A running timer looks like this:
@@ -642,6 +637,8 @@ Batch creates voice channels with pre-configured permissions. As of 4.3, voice c
 
 ### Options
 
+All 3 options are required.
+
 `category_name`: The name of the category that holds all the voice channels.
 
 `office_name`: The prefix of each voice channel.
@@ -657,9 +654,7 @@ Bot Admin.
 `CommandParseError`
 
 -   If the user does not have the Bot Admin role.
-
 -   If the inputs of `category_name` or `office_name` are not valid discord channel names.
-
 -   If the input of `number_of_offices` is not a valid integer
 
 ### Example
@@ -697,7 +692,6 @@ This command has 2 sub commands.
 `/auto_give_student_role on`
 
 -   YABOB will automatically give new members the `@Student` access level role. The role will be given as soon as new members join the server.
-
 -   If the `@everyone` role is the students role, this setting is ignored.
 
 `/auto_give_student_role off`
