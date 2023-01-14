@@ -10,17 +10,23 @@ This page assumes that you have already invited YABOB to your server and created
 
 YABOB interacts with 3 roles on your server.
 
--   Bot Admin: Members with total control over YABOB.
+-   **Bot Admin**: Members with total control over YABOB.
 
--   Staff: Members that can host office hours and open queues.
+    The default bot admin role created during server initialization is: <img width="70" height='20' alt="Screenshot 2023-01-13 at 4 00 01 PM" src="https://user-images.githubusercontent.com/60045212/212439297-741d077c-7067-49a4-ae4c-c931e3ab569f.png">
 
--   Student: Members that can join queues and get help.
+-   **Staff**: Members that can host office hours and open queues.
 
-These roles are treated as access level roles and restricts members of your server from accessing certain commands. For example, [`/clear_all`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#clear_all) could be a disastrous command if everyone has access to it.
+    The default staff role created during server initialization is: <img width="45" height='20' alt="Screenshot 2023-01-13 at 4 00 39 PM" src="https://user-images.githubusercontent.com/60045212/212439348-3dc782be-8158-44ec-b0f3-98bdb160b027.png">
+
+-   **Student**: Members that can join queues and get help.
+
+    The default student role created during server initialization is: <img width="55" height='20' alt="Screenshot 2023-01-13 at 4 01 19 PM" src="https://user-images.githubusercontent.com/60045212/212439398-559f132e-9128-4e07-a1bf-b993b7232dba.png">
+
+These roles are treated as access level roles and used to restrict members of your server from accessing certain commands. For example, [`/clear_all`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#clear_all) could be a disastrous command if everyone has access to it.
 
 To get started, we recommend:
 
--   Giving the Bot Admin role to the administration team of the server. This could be the professor(s) of a course, the manager of a tutoring service etc.
+-   Giving the Bot Admin role to the administration team of the server. This could be the professor(s) of a course, the managers of a tutoring service etc.
 
 -   Giving the Staff role to the teaching assistants / tutors / staff members.
 
@@ -32,13 +38,13 @@ Before starting office hours, staff members need to be given queue roles of the 
 
 A typical office hour session goes like this:
 
-1. `Staff` opens queues with `/start` and joins a voice channel.
+1. `Staff` opens queues with [`/start`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#start) and joins a voice channel.
 
-2. `Student` joins the queues they need help with by pressing the `[Join]` button or using the `/enqueue` command.
+2. `Student` joins the queues they need help with by pressing the [`[Join]`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#start) button or using the [`/enqueue`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#enqueue) command.
 
     `Staff` will receive a direct message from YABOB saying that a student has joined a queue.
 
-3. `Staff` uses `/next` to dequeue a student
+3. `Staff` uses [`/next`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#next) to dequeue a student.
 
     `Student` who was dequeued receives a direct message from YABOB saying that it's their turn to join the office hour voice channel. This message also contains a link to that voice channel.
 
@@ -46,9 +52,9 @@ A typical office hour session goes like this:
 
 5. `Student` leaves the VC after they are done receiving help.
 
-6. `Staff` uses `/stop` to close the queues.
+6. `Staff` uses [`/stop`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#next) to close the queues.
 
-# Advanced Usage
+# Advanced Usage (Staff & Bot Admin)
 
 In addition to the protocol above, there are also more in-depth commands you can use to fully control your office hours:
 
@@ -62,5 +68,16 @@ In addition to the protocol above, there are also more in-depth commands you can
 
 5. Send a message to students after they leave the voice channel with [`/set_after_session_msg`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#set_after_session_msg) or through the settings menu.
 
+# Advanced Usage (Students)
+
+1. Although the voice channels are hidden from you, the voice channel status is still visible inside #queue channels. If a staff member is busy helping students, you will see that they are "Busy in \<Voice Channel Name>"
+
+2. You can see when there will be more office hour sessions directly inside #queue channels with the "Upcoming Sessions" embed from the Google Calendar Extension.
+
+3. (If @Bot Admins completed the setup) You can use [`/when_next`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands#when_next) to ask YABOB to fetch from the linked google calendar and list upcoming office hour sessions.
+
+4. Look for the cat in queues! It's very mysterious and only has <10% chance of showing up.
+
+5. See what YABOB is doing by checking its [discord presence](https://discord.com/rich-presence#:~:text=Players%20love%20to%20show%20off,A%20fit%20for%20all%20genres)!
 
 There are many more commands and settings you can use beyond what we have described here in the [Built-in Commands](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#set_after_session_msg) and [Extension Commands](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands) page. Happy hosting office hours!
