@@ -4,9 +4,11 @@
 
 **This setup guide applies to YABOB v4.3 and above.**
 
+<a href='https://discord.com/api/oauth2/authorize?client_id=967586305959657482&permissions=8&scope=bot' target="_blank"><img alt='' src='https://img.shields.io/badge/Deployed Version Invite Link-100000?style=for-the-badge&logo=&logoColor=white&labelColor=ff6188&color=ff6188'/></a>
+
 ## Video Guide
 
-<a href='https://www.youtube.com/watch?v=e7CpJED-c7w' target="_blank"><img alt='YouTube' src='https://img.shields.io/badge/Youtube_link-100000?style=for-the-badge&logo=YouTube&logoColor=white&labelColor=ff0000&color=ff0000'/></a>
+<a href='https://www.youtube.com/watch?v=e7CpJED-c7w' target="_blank"><img alt='YouTube' src='https://img.shields.io/badge/Video Guide-100000?style=for-the-badge&logo=YouTube&logoColor=white&labelColor=ff0000&color=ff0000'/></a>
 
 
 ## Text Guide
