@@ -84,13 +84,57 @@ Nothing.
 /when_next
 ```
 
-## `/make_calendar_string <displayName> <queue_1> <queue_2> ...`
+## `/make_calendar_string_all`
 
-Generates a calendar summary string that is guaranteed to be recognized by this extension. This string needs to be put inside the calendar event's **description** section for the `Upcoming Session` embed to recognize it.
+Generates a parsable calendar summary string for ALL the queues this user is approved for. This string needs to be put inside the calendar event's **description** section for the `Upcoming Session` embed to recognize it.
+
+### Options
+
+`calendar_name` - Specifies the user's name on the calendar.
+
+-   When this command is run, YABOB remembers the discord id of the user and maps it to `calendar_name`.
 
 ### Access Level
 
 Bot Admin and Staff.
+
+### Throws
+
+Nothing.
+
+### Example Usage
+
+```plaintext
+/make_calendar_string_all John
+```
+
+This will return `YABOB_START John - class1, class2 YABOB_END` if John has the roles class 1 and class 2.
+
+Suppose John's discord handle is `@cooljohn123`. If John made the calendar event **titled** "Remote office hours for class 1 and class 2" and put "Remote" in the location field, the upcoming session embed will show:
+
+<div align='center'>
+<img width="600" alt="Screenshot 2023-01-16 at 1 46 46 PM" src="https://user-images.githubusercontent.com/60045212/212770340-beb7c3d9-ac20-469f-ba88-780cd310e45e.png">
+<img width="600" alt="Screenshot 2023-01-16 at 1 47 32 PM" src="https://user-images.githubusercontent.com/60045212/212770423-9a0f5459-aad0-4f37-8f56-c157f8e4c9b1.png">
+</div>
+
+- The timeStamp fields are [dynamic time strings in discord](https://gist.github.com/LeviSnoot/d9147767abeef2f770e9ddcd91eb85aa) where you can hover over it and see the literal date and time.
+
+## `/make_calendar_string`
+
+Generates a calendar summary string that is guaranteed to be recognized by this extension. This string needs to be put inside the calendar event's **description** section for the `Upcoming Session` embed to recognize it.
+
+-   This command is meant to handle special cases when the staff member doesn't want to include all of their approved queues (Example: They want to host a final review session for only 1 class)
+-   For other use cases, we recommend using [`/make_calendar_string_all`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands#make_calendar_string_all)
+
+### Access Level
+
+Bot Admin and Staff.
+
+### Options
+
+`calendar_name` - Specifies the user's name on the calendar. When this command is run, YABOB remembers the discord id of the user and maps it to `calendar_name`
+
+`queue_name_1` `queue_name_2` $\dots$ `queue_name_20` - Specifies which queues to be included in this calendar string. The specified queues will then display the calendar event upon refresh.
 
 ### Throws
 
@@ -113,29 +157,9 @@ After putting this string inside the calendar events, you can press `Refresh Upc
 
 A backup is triggered.
 
-## `/make_calendar_string_all`
-
-Generates a parsable calendar summary string for ALL the queues this user is approved for. This will trigger an embed update in all the queues.
-
-### Access Level
-
-Bot Admin and Staff.
-
-### Throws
-
-Nothing.
-
-### Example Usage
-
-```plaintext
-/make_calendar_string_all John
-```
-
-will return `John - class1, class2` if John has the roles class 1 and class 2
-
 # Calendar Extension Buttons
 
-## [Refresh Upcoming Hours]
+## [ Refresh Upcoming Sessions ]
 
 <img width="228" alt="Screenshot 2023-01-09 at 10 10 15 PM" src="https://user-images.githubusercontent.com/60045212/211474708-db5c4143-7229-479d-895a-a4e6232abfda.png">
 
@@ -147,7 +171,10 @@ Anyone.
 
 ### Throws
 
-Nothing.
+`CalendarConnectionError`
+
+-   If the calendar refresh request timed out
+-   If the calendar is not accessible
 
 # 📊 Google Sheet Logging
 
