@@ -8,6 +8,8 @@ This page assumes that you have already invited YABOB to your server and created
 
 # Access Level Roles
 
+If you are not familiar with Discord roles, check out this [official explanation](https://support.discord.com/hc/en-us/articles/214836687-Role-Management-101).
+
 YABOB interacts with 3 roles on your server.
 
 -   **Bot Admin**: Members with total control over YABOB.
