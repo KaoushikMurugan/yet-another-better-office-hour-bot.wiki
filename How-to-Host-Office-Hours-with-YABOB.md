@@ -52,9 +52,11 @@ A typical office hour session goes like this:
 
 4. `Student` joins the voice channel and get help.
 
-5. `Student` leaves the VC after they are done receiving help.
+5. `Student` leaves the voice channel after they are done receiving help.
 
 6. `Staff` uses [`/stop`](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands#next) to close the queues.
+
+If you are not familiar with discord voice channel features, [check out this official guide](https://support.discord.com/hc/en-us/articles/360045138571-Beginner-s-Guide-to-Discord#h_93cf0203-d5bb-4e02-b1b2-80dad445895d).
 
 # Advanced Usage (Staff & Bot Admin)
 
