@@ -719,7 +719,7 @@ This section covers these buttons:
 
 ## `[Join]`
 
-Placed below the queue embed. Enqueues the user on button click.
+Adds the user to the end of the queue on button click.
 
 ### Access Level
 
@@ -737,7 +737,7 @@ Anyone.
 
 ## `[Leave]`
 
-Placed below the queue embed. Removes the user from the queue on button click.
+Removes the user from the queue on button click.
 
 ### Access Level
 
@@ -755,7 +755,7 @@ Anyone.
 
 ## `[Notify When Open]`
 
-Adds the user to the notification group for that queue on button click. The user will be automatically removed from the notification group once the queue is open.
+Adds the user to the notification group for that queue. The user will be automatically removed from the notification group once the queue is open.
 
 ### Access Level
 
@@ -773,7 +773,7 @@ Anyone.
 
 ## `[Remove Notifications]`
 
-Removes the user from the notification group for that queue on button click.
+Removes the user from the notification group for that queue.
 
 ### Access Level
 
