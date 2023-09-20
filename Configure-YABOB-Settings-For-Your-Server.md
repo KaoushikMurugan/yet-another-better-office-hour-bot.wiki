@@ -91,7 +91,37 @@ Manually assigning the student role to new members could be tedious. This settin
 
 # Calendar Settings
 
-Work in progress
+Changes the calendar this server reads from for office hour events.
+
+## Options
+
+### Change Calendar Settings
+
+Once clicked, a form will pop up asking for a calendar id and an optional public embed URL.
+ <div align='center'>
+<img width="455" alt="Screenshot 2023-09-20 at 09 35 46" src="https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/assets/60045212/e9d5adfe-8037-43e8-8c19-67bae21f3c89">
+</div>
+
+**How to find this calendar id**
+
+1. Open Google Calendar, click the 3 dots on the calendar that you want to use $\to$ click `Settings and Sharing`.
+
+2. Click `Make available to public`
+
+ <div align='center'>
+ <img width="450" alt="Screenshot 2023-01-09 at 10 01 08 PM" src="https://user-images.githubusercontent.com/60045212/211473315-7196c6f0-4cbd-40bc-92d5-f69e82f8476d.png">
+ </div>
+
+3. Scroll down to `Integrate Calendar` and copy the string under `Calendar ID`. This is the id string of your calendar
+
+ <div align='center'>
+ <img width="450" alt="Screenshot 2023-01-09 at 10 02 56 PM" src="https://user-images.githubusercontent.com/60045212/211473831-ca1c94a4-87b6-4f80-88f8-d6aa790eff40.png">
+ </div>
+
+Fill the calendar id field with this id. If you wish to have a different
+ calendar website than the default google calendar embed, fill in the public embed URL as well (URL must be complete, i.e include https) Otherwise leave the field empty.
+
+
 
 # Help Topic Prompt
 
