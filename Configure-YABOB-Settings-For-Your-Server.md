@@ -57,6 +57,10 @@ This setting controls whether the queues will automatically clear themselves aft
 ### Set Auto Clear Time
 
 Use the modal to put in the number of hours and minutes to wait before clearing a closed queue. For example, if auto clear is set to `9h 0min`, then after the queue becomes closed, everyone that's still in the queue will be cleared in 9 hours.
+
+-   Maximum timeout is 100 hours and 39 minutes. (If 99 hours 99 minutes is entered into the textbox)
+-   If there's a running timer when this command is used, the old timer will be discarded and a new timer with the new timeout will be started.
+
 Queue channels will also display the timer:
 
 <div align='center'>
@@ -98,9 +102,6 @@ Changes the calendar this server reads from for office hour events.
 ### Change Calendar Settings
 
 Once clicked, a form will pop up asking for a calendar id and an optional public embed URL.
- <div align='center'>
-<img width="455" alt="Screenshot 2023-09-20 at 09 35 46" src="https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/assets/60045212/e9d5adfe-8037-43e8-8c19-67bae21f3c89">
-</div>
 
 **How to find this calendar id**
 
@@ -118,21 +119,71 @@ Once clicked, a form will pop up asking for a calendar id and an optional public
  <img width="450" alt="Screenshot 2023-01-09 at 10 02 56 PM" src="https://user-images.githubusercontent.com/60045212/211473831-ca1c94a4-87b6-4f80-88f8-d6aa790eff40.png">
  </div>
 
-Fill the calendar id field with this id. If you wish to have a different
- calendar website than the default google calendar embed, fill in the public embed URL as well (URL must be complete, i.e include https) Otherwise leave the field empty.
-
-
+Fill the calendar id field with this id. If you wish to have a different calendar website than the default google calendar embed, fill in the public embed URL as well (URL must be complete, i.e include https) Otherwise leave the field empty.
 
 # Help Topic Prompt
 
-Work in progress
+Controls whether to show students a modal asking for a help topic.
+
+## Options
+
+### Enable
+
+YABOB will start showing students a modal that asks them what topic do they need help with. Students are not required to submit the modal, and they will still be queued if they don't submit.
+
+-   This modal is shown when the student uses `/enqueue` or `[Join]`
+
+<div align='center'>
+<img width="400" alt="Screenshot 2023-01-08 at 5 03 13 PM" src="https://user-images.githubusercontent.com/60045212/211227818-bbeed230-c9bc-439a-8a31-f72d2c9498de.png">
+</div>
+
+Once the student submits this modal, all helpers of this queue will see:
+
+<div align='center'>
+<img width="400" alt="Screenshot 2023-01-08 at 5 05 10 PM" src="https://user-images.githubusercontent.com/60045212/211227887-0e9f0e6f-0a52-4220-a7a2-4a75a06c0907.png">
+</div>
+
+### Disable
+
+YABOB will not show students the Help Topic modal. Students will be directly enqueued when they use `/enqueue` or the `[Join]` button.
 
 # Serious Mode
 
-Work in progress
+Controls whether to show "fun stuff" like emojis in queue channels.
+
+## Options
+
+### Enable
+
+-   Removes all emotions and the hidden cat from the queues
+
+<div align='center'>
+    <img width="400" alt="Screenshot 2023-01-08 at 5 11 04 PM" src="https://user-images.githubusercontent.com/60045212/211228074-910aefb5-d8b9-40c6-98d3-cf944a01d2d4.png">
+</div>
+
+### Disable
+
+-   Enables all emotions and the hidden cat from the queues
+
+<div align='center'>
+    <img width="400" alt="Screenshot 2023-01-08 at 5 11 25 PM" src="https://user-images.githubusercontent.com/60045212/211228094-98d62e9c-8a5a-4926-bcf6-ccbaa65cab51.png">
+</div>
+
 
 # Google Sheet Settings
 
-Work in progress
+Controls which Google Sheet this server will be used for logging.
 
+<div align="center">
+<img width="400" alt="Screenshot 2023-09-21 at 17 39 38" src="https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/assets/60045212/be07df24-a3c6-40aa-b915-a91056afd5dd">
+</div>
 
+## Options
+
+### Change Google Sheet
+
+Use this button to change which google sheet to use for logging helper hours. Clicking this button will prompt a modal asking for a sheet ID. See [this section](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands#how-to-find-this-google-sheet-id) on how to find this id.
+
+### Reset Google Sheet
+
+Clicking this button will tell YABOB to use the default (public) google sheet for logging tutor hours. We recommend not using this default sheet for production environment because it is cleared every week.
