@@ -26,9 +26,7 @@ This page covers all the commands of base YABOB. For extension commands, see the
 -   [`/queue`](#queue)
 -   [`/resume`](#resume)
 -   [`/serious_mode`](#serious_mode)
--   [`/set_after_session_msg`](#set_after_session_msg)
 -   [`/set_logging_channel`](#set_logging_channel)
--   [`/set_queue_auto_clear`](#set_queue_auto_clear)
 -   [`/set_roles`](#set_roles)
 -   [`/settings`](#settings)
 -   [`/start`](#start)
@@ -463,64 +461,6 @@ Bot Admin.
 /queue add ECS32A
 /queue remove ECS32B
 ```
-
-## `/set_after_session_msg`
-
-Sets the message to send to students after they leave the voice channel after receiving help. This particular command will show a form to collect the message and has a limit of 4096 characters. All discord markdown syntax is supported in this textbox.
-
-## `/serious_mode`
-
-This command has 2 sub commands
-
-`/serious_mode on`
-
--   Removes all emotions and the hidden cat from the queues
-
-<div align='center'>
-    <img width="400" alt="Screenshot 2023-01-08 at 5 11 04 PM" src="https://user-images.githubusercontent.com/60045212/211228074-910aefb5-d8b9-40c6-98d3-cf944a01d2d4.png">
-</div>
-
-`/serious_mode off`
-
--   Enables all emotions and the hidden cat from the queues
-
-<div align='center'>
-    <img width="400" alt="Screenshot 2023-01-08 at 5 11 25 PM" src="https://user-images.githubusercontent.com/60045212/211228094-98d62e9c-8a5a-4926-bcf6-ccbaa65cab51.png">
-</div>
-
-### Access Level
-
-Bot Admin.
-
-### Throws
-
-`CommandParseError`
-
--   If the user does not have the Bot Admin role.
-
-## `/set_queue_auto_clear`
-
-Lets the queues clear everyone after a certain amount of time. This command will show a form asking for the number of hours and minutes to wait before clearing the queue. After enabling this feature, when the queue closes, the timer will be started and a countdown will be shown in the queue embed.
-
--   Maximum timeout is 100 hours and 39 minutes. (If 99 hours 99 minutes is entered into the textbox)
--   If there's a running timer when this command is used, the old timer will be discarded and a new timer with the new timeout will be started.
-
-A running timer looks like this:
-
-<div align='center'>
-<img width="400" alt="Screenshot 2023-01-08 at 5 27 04 PM" src="https://user-images.githubusercontent.com/60045212/211228798-ba00a660-1ae4-4670-a71f-7d3481a8c969.png">
-</div>
-
-### Access Level
-
-Bot Admin.
-
-### Throws
-
-`CommandParseError`
-
--   If the user does not have the Bot Admin role
--   If the inputs are not valid integers.
 
 ## `/set_logging_channel`
 
