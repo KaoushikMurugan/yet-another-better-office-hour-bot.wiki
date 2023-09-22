@@ -6,6 +6,10 @@ Updated on Sept.21 2023
 
 This page covers all the commands of base YABOB. For extension commands, see the [extension commands page](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands).
 
+### Where did some of the `/set_...` commands go?
+
+They have been moved under `/settings`
+
 # Table of Commands
 
 -   [`/announce`](#announce)
