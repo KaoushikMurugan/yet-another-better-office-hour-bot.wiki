@@ -2,7 +2,7 @@
 <img  alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445211-c8c3d1da-1cbf-4942-8504-301e2a5a5f8f.svg">
 </div>
 
-Updated Jan.9, 2023
+Updated Sept.21, 2023
 
 # What are YABOB Extensions?
 
@@ -21,50 +21,6 @@ The format in all of the following sections will be the same as the [Built in Co
 This extension reads from a google calendar you provide and manages the `Upcoming Sessions` embed inside queue channels to display upcoming office hours sessions. All of the following commands will affect what's being displayed in that embed.
 
 # Calendar Extension Commands
-
-## `/set_calendar <calendar_id>`
-
-Changes the calendar this server reads from for office hour events.
-
-### How to find this calendar id
-
-1. Open Google Calendar, click the 3 dots on the calendar that you want to use $\to$ click `Settings and Sharing`.
-
-2. Click `Make available to public`
-
- <div align='center'>
- <img width="450" alt="Screenshot 2023-01-09 at 10 01 08 PM" src="https://user-images.githubusercontent.com/60045212/211473315-7196c6f0-4cbd-40bc-92d5-f69e82f8476d.png">
- </div>
-
-3. Scroll down to `Integrate Calendar` and copy the string under `Calendar ID`. This is the id string of your calendar
-
- <div align='center'>
- <img width="450" alt="Screenshot 2023-01-09 at 10 02 56 PM" src="https://user-images.githubusercontent.com/60045212/211473831-ca1c94a4-87b6-4f80-88f8-d6aa790eff40.png">
- </div>
-
-### Access Level
-
-Bot Admin.
-
-### Throws
-
-`CommandParseError`
-
--   If the user does not have the Bot Admin Role
-
-`CalendarConnectionError`
-
--   If google calendar api thinks this new id is not valid. This will happen if the calendar is not public.
-
-### Example Usage
-
-```plaintext
-/set_calendar asdfghjklqwertyuiop@group.google.calendar.com
-```
-
-### Side Effect
-
-If the calendar id is valid, an embed update in all the queues will be triggered. This id will also be backed up.
 
 ## `/when_next`
 
