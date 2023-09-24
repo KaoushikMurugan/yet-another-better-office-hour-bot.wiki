@@ -17,21 +17,21 @@ Starting with version 4.3, YABOB will post a `/settings` command to your sever a
 
 # Server Roles
 
-YABOB needs to know which roles to interpret at `Bot Admin`, `Staff`, and `Student` to enforce the access levels of all the commands. This setting controls which role will be used.
+YABOB needs to know which roles to interpret at `Bot Admin`, `Staff`, and `Student` to enforce the access levels of all the commands. This setting controls which role will be used. We recommend using either one of the "Use Existing Roles" option.
 
-## Use Existing Roles 
+## 🔘 Use Existing Roles 
 
 <img width="175" alt="Screenshot 2023-01-09 at 11 37 05 AM" src="https://user-images.githubusercontent.com/60045212/211393099-a8b07bef-3e12-4db9-9181-4d6b21a719c7.png">
 
 Use existing roles named the same as the missing roles. If not found, create new roles.
 
-## Use Existing Roles (@everyone is Student)
+## 🔘 Use Existing Roles (@everyone is Student)
 
 <img width="316" alt="Screenshot 2023-01-09 at 11 37 58 AM" src="https://user-images.githubusercontent.com/60045212/211393265-dca15d7b-f53b-4d81-8815-82bfad1aeb39.png">
 
 Same as [Use Existing Roles](#use-existing-roles), but use the @everyone role for the Student role if missing
 
-## Create New Roles
+## 🔘 Create New Roles
 
 <img width="172" alt="Screenshot 2023-01-09 at 11 38 25 AM" src="https://user-images.githubusercontent.com/60045212/211393351-24dd7814-9e62-4368-b696-62558ef2250f.png">
 
@@ -39,7 +39,7 @@ Create brand new roles for the missing roles.
 
 **⚠ Warning ⚠** If roles named Bot Admin, Staff, or Student already exist, duplicate roles will be created.
 
-## Create New Roles (@everyone is Student)
+## 🔘 Create New Roles (@everyone is Student)
 
 <img width="311" alt="Screenshot 2023-01-09 at 11 38 45 AM" src="https://user-images.githubusercontent.com/60045212/211393406-b7af3ea4-2f63-4068-bd61-0f3642c8e9e4.png">
 
