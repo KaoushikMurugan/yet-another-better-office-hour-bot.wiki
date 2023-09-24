@@ -2,7 +2,7 @@
 <img alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445286-9f7c769e-4b61-4bcd-b3d8-9de23a568f25.svg">
 </div>
 
-Updated on Sept.21 2023
+Updated on Sep.24 2023
 
 This page covers all the commands of base YABOB. For extension commands, see the [extension commands page](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands).
 
@@ -661,7 +661,7 @@ This section covers these buttons:
 
 </div>
 
-## `[Join]`
+## 🔘 Join
 
 Adds the user to the end of the queue on button click.
 
@@ -679,7 +679,7 @@ Anyone.
 
 -   If the student is already in the queue.
 
-## `[Leave]`
+## 🔘 Leave
 
 Removes the user from the queue on button click.
 
@@ -697,7 +697,7 @@ Anyone.
 
 -   If the student not in the queue.
 
-## `[Notify When Open]`
+## 🔘 Notify When Open
 
 Adds the user to the notification group for that queue. The user will be automatically removed from the notification group once the queue is open.
 
@@ -715,7 +715,7 @@ Anyone.
 
 -   If the user is already in the notification group.
 
-## `[Remove Notifications]`
+## 🔘 Remove Notifications
 
 Removes the user from the notification group for that queue.
 
