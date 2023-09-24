@@ -2,7 +2,7 @@
 <img  alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445211-c8c3d1da-1cbf-4942-8504-301e2a5a5f8f.svg">
 </div>
 
-Updated Sept.21, 2023
+Updated Sept.24, 2023
 
 # What are YABOB Extensions?
 
@@ -115,7 +115,7 @@ A backup is triggered.
 
 # Calendar Extension Buttons
 
-## [ Refresh Upcoming Sessions ]
+## 🔘 Refresh Upcoming Sessions
 
 <img width="228" alt="Screenshot 2023-01-09 at 10 10 15 PM" src="https://user-images.githubusercontent.com/60045212/211474708-db5c4143-7229-479d-895a-a4e6232abfda.png">
 
@@ -165,38 +165,6 @@ Tracks how many students were being helped on your server.
 -   **Session Time (ms)** - How long were the student in the voice channel getting help.
 
 # Google Sheet Logging Commands
-
-## `/set_google_sheet`
-
-Changes which google sheet to log to. As of v4.3, no data migration happens when you change to a new google sheet.
-
-### How to find this google sheet id
-
-A google sheet's URL looks like this:
-
-```
-https://docs.google.com/spreadsheets/d/<thisVeryLongStringIsYourGoogleSheetIdYesItsReallyLong>/edit
-```
-
-The string after `d/` and before `/edit` is your google sheet id.
-
-### Access Level
-
-Bot Admin
-
-### Throws
-
-`CommandParseError`
-
--   If the user doesn't have the Bot Admin role.
-
-`GoogleSheetConnectionError`
-
--   If this google sheet is not accessible. This can happen if you did not share the google sheet with the YABOB inside your server. Don't worry, YABOB will tell you what its email address is when this error happens.
-
-### Side Effect
-
-No visible side effect. The next log will be written to this new google sheet.
 
 ## `/stats`
 
