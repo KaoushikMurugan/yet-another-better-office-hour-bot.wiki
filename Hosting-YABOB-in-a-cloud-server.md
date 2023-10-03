@@ -1,14 +1,16 @@
 # How to run YABOB on a Cloud Server
 
-For this tutorial, we are going to be using AWS cloud servers. If for some reason you choose not to use AWS, the steps should be the same for any other cloud server apart from how to instantiate a server
+For this guide, we are going to be using AWS cloud servers. If for some reason you choose not to use AWS, the steps should be the same for any other cloud server apart from how to instantiate a server
 
 ## Part 0: Set up
 
-This tutorial assumes you have a decent grasp of the linux command line and file system. All commands are for linux based systems, i.e. probably won't work for windows cmd
+Pre-req: [Development Setup Guide](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Development-Setup-Guide)
+
+This guide assumes you have a decent grasp of the linux command line and file system. All commands are for linux based systems, i.e. probably won't work for windows cmd.
 
 We highly recommend you to create a parent directory (aka folder) for the YABOB repo. We will be dealing with permission keys and ip addresses so it's safer to store them outside the git repo so that you never accidently commit sensitive info to the github repo.
 
-The rest of the tutorial assumes you have set up a parent directory. For the rest of this tutorial, lets say the `YABOB` directory (which is connected to the github repo) is inside of another directory called `YABOB-super`
+The rest of the guide assumes you have set up a parent directory. For the rest of this guide, lets say the `YABOB` directory (which is connected to the github repo) is inside of another directory called `YABOB-super`
 
 ## Part 1: Creating an AWS EC2 Server
 
@@ -26,7 +28,7 @@ TODO
 
 For now reference the offical documentation: https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/setting-up-node-on-ec2-instance.html to create a new EC2 instance. Create an Ubuntu server instance, and if possible use the LTS. Make sure to use the free tier
 
-Keep the private key in the `YABOB-super` directory and rename it to something of your choosing. For this tutorial we named the private key permission file as `YABOB-AWS-PRIVATE-KEY.pem`.
+Keep the private key in the `YABOB-super` directory and rename it to something of your choosing. For this guide we named the private key permission file as `YABOB-AWS-PRIVATE-KEY.pem`.
 
 Also note down the IPv4 address of your EC2 instance. We will be refering to the address as `A.B.C.D` typically as `ubuntu@A.B.C.D`
 
