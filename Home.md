@@ -9,5 +9,7 @@
 | <div align='center'>Using the Commands</div>                         | <div align='center'>[Built-in Commands](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Commands)<br>[Extension Commands](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Built-in-Extension-Commands)</div> |
 | <div align='center'>Interested in making extensions for YABOB?</div> | <div align='center'>[All about YABOB Extensions](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Developing-Extensions-for-YABOB) </div>                                                                                                                                                           |
 | <div align='center'>Setting up for development</div>                 | <div align='center'>[Dev Setup Guide](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Development-Setup-Guide) </div>                                                                                                                                                                         |
+| <div align='center'>Hosting YABOB in the cloud</div>                 | <div align='center'>[Cloud Hosting Guide](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Hosting-YABOB-in-a-cloud-server) </div> 
+
 
 </div>
