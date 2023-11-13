@@ -7,13 +7,17 @@ Updated on Sept 22, 2022
 
 # System Requirements
 
-Install [Node.js](https://nodejs.org/en/), select the `Long Term Support` version (v16.17 at the time of writing)
+Install [Node.js](https://nodejs.org/en/), select the `Long Term Support` version (should be at least v18.12.0)
+
+# For developers
+
+This guide explains how to fill the production environment variables. For development purposes the guide is the same, except fill in `YABOB/src/environment/development.json` instead of `YABOB/src/environment/production.json`
 
 # Step 1. Discord Developer Account, BOB App ID
 
 1. Make a discord server.
 
-2. Follow [Discord's Official Document](https://discordpy.readthedocs.io/en/latest/discord.html) and create a bot account.
+2. Follow [Discord's Official Documentation](https://discordpy.readthedocs.io/en/latest/discord.html) and create a bot account.
 
     a. For the bot permissions at step 6 in the above documentation, choose <span style='color: orange'>**Administrator**</span>.
 
@@ -31,13 +35,15 @@ Install [Node.js](https://nodejs.org/en/), select the `Long Term Support` versio
 
 # Step 2. Running YABOB without extensions
 
-1. Clone the source code
+1. Clone the source code 
 
     ``` bash
-    git clone https://github.com/KaoushikMurugan/YABOB && cd YABOB
+    git clone https://github.com/KaoushikMurugan/yet-another-better-office-hours-bot && mv yet-another-better-office-hours-bot YABOB && cd YABOB
     ```
 
-2. Then go to `src/environment/production.json`, fill in:
+    - We recommend you rename the folder to YABOB to make it short and simple. We'll be referring to the project's root directory as YABOB from here on out
+
+2. Then go to `YABOB/src/environment/production.json`, fill in:
 
     ```json
     "discordBotCredentials": {
@@ -216,7 +222,7 @@ Now we have access to google sheets, we just need the sheet itself.
 
 4. One the left, Settings $\to$ Project Settings $\to$ Service Accounts $\to$ Generate New Private Key. This will prompt you to download a JSON file.
 
-5. Go to `YABOB/src/extensions/extension-credentials/fbs_service_account_key.json`
+5. Go to `YABOB/src/environment/production.json`
 
     ```json
     "firebaseCredentials": {
