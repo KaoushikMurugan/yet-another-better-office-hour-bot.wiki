@@ -159,6 +159,8 @@ For the rest of this section, we will assume that you are setting up for **produ
 
 3. Search for Google Sheets, Click on that then click ENABLE.
 
+4. Search for Google Drive, enable this API as well.
+
 Now we have access to google sheets, we just need the sheet itself.
 
 ### Google Sheets ID
