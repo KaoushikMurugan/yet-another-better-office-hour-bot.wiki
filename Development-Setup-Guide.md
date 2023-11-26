@@ -36,7 +36,7 @@ This guide explains how to fill the production environment variables. For develo
 1. Clone the source code 
 
     ``` bash
-    git clone https://github.com/KaoushikMurugan/yet-another-better-office-hours-bot.git && mv yet-another-better-office-hours-bot YABOB && cd YABOB
+    git clone https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot.git && mv yet-another-better-office-hour-bot YABOB && cd YABOB
     ```
 
     - We recommend you rename the folder to YABOB to make it short and simple. We'll be referring to the project's root directory as YABOB from here on out
