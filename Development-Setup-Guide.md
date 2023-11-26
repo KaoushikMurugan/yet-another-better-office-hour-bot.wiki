@@ -3,8 +3,6 @@
 </div>
 
 
-Updated on Sept 22, 2022
-
 # System Requirements
 
 Install [Node.js](https://nodejs.org/en/), select the `Long Term Support` version (should be at least v18.12.0)
