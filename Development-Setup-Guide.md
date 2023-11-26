@@ -13,6 +13,7 @@ This guide explains how to fill the production environment variables. For develo
 
 # Step 1. Discord Developer Account, BOB App ID
 
+
 1. Make a discord server.
 
 2. Follow [Discord's Official Documentation](https://discordpy.readthedocs.io/en/latest/discord.html) and create a bot account.
@@ -31,17 +32,44 @@ This guide explains how to fill the production environment variables. For develo
 
 8. If you are inviting YABOB to a **server with existing roles**, YABOB will prompt you to give it the highest role. Once you have saved the role settings, YABOB will DM you again saying that it got the highest role. **Make sure that YABOB's role name is the same as YABOB's username.**
 
-# Step 2. Running YABOB without extensions
+## Clone the source code
 
-1. Clone the source code 
+``` bash
+git clone https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot.git
+```
 
-    ``` bash
-    git clone https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot.git && mv yet-another-better-office-hour-bot YABOB && cd YABOB
+- We recommend you rename the folder to YABOB to make it short and simple. We'll be referring to the project's root directory as YABOB from here on out
+
+# Step 2. Setup Firebase
+
+1. Go to [Google Firebase Console](https://firebase.google.com/) and sign in with a google account.
+
+2. Click **CREATE A PROJECT** and follow the guide.
+   1. If you made a google cloud project from setting up one of the above extensions, you can choose that one.
+
+3. One the left $\to$ All products $\to$ Cloud Firestore, create a new database. Wait for it to finish.
+
+4. One the left, Settings $\to$ Project Settings $\to$ Service Accounts $\to$ Generate New Private Key. This will prompt you to download a JSON file.
+
+5. Go to `YABOB/src/environment/production.json`
+
+    ```json
+    "firebaseCredentials": {
+        "projectId": "",
+        "privateKey": "",
+        "clientEmail": ""
+    }
     ```
 
-    - We recommend you rename the folder to YABOB to make it short and simple. We'll be referring to the project's root directory as YABOB from here on out
+6. From the file you just downloaded:
 
-2. Then go to `YABOB/src/environment/production.json`, fill in:
+    - Put the value of `project_id` into `projectId`
+    - Put the value of `private_key` into `privateKey`
+    - Put the value of `client_email` into `clientEmail`
+
+# Step 3. Running YABOB without extensions
+
+1. Go to `YABOB/src/environment/production.json`, fill in:
 
     ```json
     "discordBotCredentials": {
@@ -59,19 +87,19 @@ This guide explains how to fill the production environment variables. For develo
     }
     ```
 
-3. Install all the dependencies:
+2. Install all the dependencies:
 
     ``` bash
     npm install
     ```
 
-4. Now you can run the bot with the fundamental functionalities using this command: (**Don't forget the space between the 2 dashes and `noExtensions`**)
+3. Now you can run the bot with the fundamental functionalities using this command: (**Don't forget the space between the 2 dashes and `noExtensions`**)
 
     ```bash
     npm run prod -- noExtensions=true
     ```
 
-5. For development, fill in `src/environment/development.json`, then run this (separates your dev credentials from production credentials):
+4. For development, fill in `src/environment/development.json`, then run this (separates your dev credentials from production credentials):
 
     ```bash
     npm run dev -- noExtensions=true
