@@ -23,7 +23,7 @@ This guide explains how to fill the production environment variables. For develo
 
 4. Look for `TOKEN` in the **Bot** tab (it has a reset token button next to it). This is your <span style='color: #ff9186'>**YABOB_BOT_TOKEN**</span>.
 
-5. In the **Bot** tab under **Privileged Gateway Intents**, enable **SERVER MEMBERS INTENT** and **MESSAGE CONTENT INTENT**.
+5. In the **Bot** tab under **Privileged Gateway Intents**, enable **SERVER MEMBERS INTENT**.
 
 6. In the OAuth2 $\to$ URL Generator tab, select **`bot`** in scopes, then select **`Administrator`** in bot permissions. Finally copy the generated URL at the bottom and paste it in your browser.
 
