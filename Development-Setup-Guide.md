@@ -45,7 +45,6 @@ git clone https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot.
 1. Go to [Google Firebase Console](https://firebase.google.com/) and sign in with a google account.
 
 2. Click **CREATE A PROJECT** and follow the guide.
-   1. If you made a google cloud project from setting up one of the above extensions, you can choose that one.
 
 3. One the left $\to$ All products $\to$ Cloud Firestore, create a new database. Wait for it to finish.
 
