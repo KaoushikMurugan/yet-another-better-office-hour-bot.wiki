@@ -1,3 +1,6 @@
+
+# This page is deprecated
+
 <div align="center">
 <img alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201445122-e9598b11-8ac4-4faf-a296-4f64423dd5ba.svg">
 </div>
