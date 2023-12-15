@@ -120,10 +120,6 @@ When a helper uses `/start`
 
 When a helper uses `/stop`
 
-### `onServerPeriodicUpdate`
-
-Emitted every 30 minutes by default. You can change this to any value you want inside the `AttendingServerV2.create()` static method.
-
 ### `loadExternalServerData`
 
 Called on inside `AttendingServerV2.create()`. Currently, the server will load the first backup provided by any extension. You can also alter this behavior by changing how this function is called inside `AttendingServerV2.create()`.
@@ -243,10 +239,6 @@ When everyone in the queue is removed. Happens when a helper uses `/clear (queue
 ### `onQueueRender`
 
 Called when the queue embed starts to re-render.
-
-### `onQueuePeriodicUpdate`
-
-Called every 15 minutes. When a queue is created, it will also be called but with `isFirstCall` set to true.
 
 ### `onQueueDelete`
 
