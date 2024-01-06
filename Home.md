@@ -1,4 +1,4 @@
-<div  align='center'>
+<!--  <div  align='center'>
 <img width="600" src="https://user-images.githubusercontent.com/60045212/236371254-b1eaf5bf-0417-4727-a1db-c9d249d106e5.svg"/>
 <br>
 <br>
@@ -13,3 +13,6 @@
 
 
 </div>
+-->
+
+All of the docs have been moved to https://tomli380576.github.io/yabob-docs/
