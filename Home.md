@@ -15,4 +15,4 @@
 </div>
 -->
 
-All of the docs have been moved to https://tomli380576.github.io/yabob-docs/
+All of the docs have been moved to https://tomli380576.github.io/yabob-docs/. We will slowly remove the docs in the wiki tab as they will no longer be maintained
