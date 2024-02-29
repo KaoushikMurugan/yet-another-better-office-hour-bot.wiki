@@ -2,6 +2,10 @@
 <img src="https://user-images.githubusercontent.com/60045212/211231420-f7d9f46a-507a-4e60-a554-4d99ac4e0dc7.svg"/>
 </div>
 
+> [!CAUTION] 
+> Feb. 2024 **All of the docs have been moved to https://tomli380576.github.io/yabob-docs/.** 
+> We will slowly remove the docs in the wiki tab as they will no longer be maintained.
+
 **This setup guide applies to YABOB v4.3 and above.**
 
 <a href='https://discord.com/api/oauth2/authorize?client_id=967586305959657482&permissions=8&scope=bot' target="_blank"><img alt='' src='https://img.shields.io/badge/Deployed Version Invite Link-100000?style=for-the-badge&logo=&logoColor=white&labelColor=ff6188&color=ff6188'/></a>
