@@ -2,6 +2,10 @@
 <img src = "https://user-images.githubusercontent.com/60045212/201445177-f9374552-cf4a-4ded-a1d1-6f92483fcd2c.svg"/>
 </div>
 
+> [!CAUTION] 
+> Feb. 2024 **All of the docs have been moved to https://tomli380576.github.io/yabob-docs/.** 
+> We will slowly remove the docs in the wiki tab as they will no longer be maintained.
+
 Updated on Jan. 10, 2022
 
 This page applies to YABOB v4.3 and above
