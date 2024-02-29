@@ -2,6 +2,10 @@
 <img  alt="yet another better office hours bot" src="https://user-images.githubusercontent.com/60045212/201444990-93189076-1b45-45f4-9c2c-4e24efd1faa5.svg">
 </div>
 
+> [!CAUTION] 
+> Feb. 2024 **All of the docs have been moved to https://tomli380576.github.io/yabob-docs/.** 
+> We will slowly remove the docs in the wiki tab as they will no longer be maintained.
+
 
 # System Requirements
 
