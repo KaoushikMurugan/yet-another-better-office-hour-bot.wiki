@@ -2,6 +2,9 @@
 <img src='https://user-images.githubusercontent.com/60045212/209428525-35e8421f-fc53-4665-8d01-236f54d9e6b7.svg'/>
 </div>
 
+> [!CAUTION] 
+> Feb. 2024 **All of the docs have been moved to https://tomli380576.github.io/yabob-docs/.** 
+> We will slowly remove the docs in the wiki tab as they will no longer be maintained.
 
 Starting with version 4.3, YABOB will post a `/settings` command to your sever as the entry point for all server related configurations such as:
 
