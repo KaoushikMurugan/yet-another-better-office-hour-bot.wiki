@@ -2,6 +2,10 @@
 <img src = 'https://user-images.githubusercontent.com/60045212/211683108-834e58a3-85fa-4e7a-8b3f-f1dd57a73e97.svg' />
 </div>
 
+> [!CAUTION] 
+> Feb. 2024 **All of the docs have been moved to https://tomli380576.github.io/yabob-docs/.** 
+> We will slowly remove the docs in the wiki tab as they will no longer be maintained.
+
 Updated Jan.10, 2023
 
 This page assumes that you have already invited YABOB to your server and created at least 1 queue. If not, please refer to the [Invite Procedure Page](https://github.com/KaoushikMurugan/yet-another-better-office-hour-bot/wiki/Inviting-YABOB-to-a-New-Server) to get started.
